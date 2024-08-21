@@ -22,10 +22,10 @@ These are instructions for how to add a new built-in function to the MettaLog in
    - Use the existing implementations, like `'stringToChars'` and `'charsToString'`, as a reference.
    - Example:
      ```prolog
-     eval_20(Eq, RetType, Depth, Self, ['yourFunctionName', Arg1], Result) :- 
-         !, eval_args(Eq, RetType, Depth, Self, Arg1, EvaluatedArg),
-          /* Your implementation logic here */,
-         Result = /* Your result here */.
+     eval_20(Eq,RetType,Depth,Self,['stringToChars',String],Chars):- !,                          
+          eval_args(Eq,RetType,Depth,Self,String,SS), 
+          string_chars(SS,Chars0), 
+          maplist(as_metta_char,Chars0,Chars).
      ```
 
 3. **Update the Help Documentation in `metta_ontology.pfc.pl`:**
