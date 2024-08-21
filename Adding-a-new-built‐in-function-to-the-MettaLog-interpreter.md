@@ -35,7 +35,7 @@ These are instructions for how to add a new built-in function to the MettaLog in
      ```
 
 
-4. **Add Test Cases in a new file of form '../metta-wam/tests/baseline_compat/<your function.metta':**
+4. **Add Test Cases in a new file of form '~/metta-wam/tests/baseline_compat/hyperon-mettalog_sanity/<your function.metta':**
    - Add relevant test cases to ensure the function behaves as expected.
    - Example test:
      ```;; String <=> List of Characters
