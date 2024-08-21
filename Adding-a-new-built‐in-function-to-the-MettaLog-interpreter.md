@@ -8,12 +8,12 @@ These are instructions for how to add a new built-in function to the MettaLog in
    - Example:
      ```metta
      ;; Public MeTTa
-(@doc stringToChars
-  (@desc "Converts a String to an Expression of Chars")
-  (@params (
-    (@param "String to be expanded")))
-  (@return "Expression with a list of Chars"))
-(: stringToChars (-> String Expresson))
+     (@doc stringToChars
+         (@desc "Converts a String to an Expression of Chars")
+         (@params (
+         (@param "String to be expanded")))
+         (@return "Expression with a list of Chars"))
+         (: stringToChars (-> String Expresson))
 ;; Implemented from Interpreters
 ```
 
