@@ -31,7 +31,7 @@ These are instructions for how to add a new built-in function to the MettaLog in
    - Add the function to the help documentation in `metta_ontology.pfc.pl`.
    - Example:
      ```prolog
-     properties('&corelib', 'yourFunctionName', [category, qhelp("Description of your function."), your_function_name]).
+     properties('&corelib','stringToChars', [string_operations, qhelp("Convert a string to a list of chars."), string_to_chars]).
      ```
 
 
