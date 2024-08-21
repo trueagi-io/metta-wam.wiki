@@ -11,9 +11,9 @@ These are instructions for how to add a new built-in function to the MettaLog in
      (@doc stringToChars
          (@desc "Converts a String to an Expression of Chars")
          (@params (
-         (@param "String to be expanded")))
+             (@param "String to be expanded")))
          (@return "Expression with a list of Chars"))
-         (: stringToChars (-> String Expresson))
+     (: stringToChars (-> String Expresson))
      ;; Implemented from Interpreters
      ```
 
