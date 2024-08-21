@@ -6,8 +6,8 @@ These are instructions for how to add a new built-in function to the MettaLog in
 1. **Define the Function in `stdlib_mettalog.metta`:**
    - Add the function definition to `stdlib_mettalog.metta` so that MettaLog recognizes it as a built-in function.
    - Example:
-```metta
-;; Public MeTTa
+     ```metta
+     ;; Public MeTTa
 (@doc stringToChars
   (@desc "Converts a String to an Expression of Chars")
   (@params (
