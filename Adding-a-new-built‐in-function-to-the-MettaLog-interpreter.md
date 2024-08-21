@@ -19,7 +19,6 @@ These are instructions for how to add a new built-in function to the MettaLog in
 
 2. **Implement the Function in `metta_eval.pl`:**
    - Add the implementation of the function to the `eval_20` predicate in `metta_eval.pl`.
-   - Use the existing implementations, like `'stringToChars'` and `'charsToString'`, as a reference.
    - Example:
      ```prolog
      eval_20(Eq,RetType,Depth,Self,['stringToChars',String],Chars):- !,                          
