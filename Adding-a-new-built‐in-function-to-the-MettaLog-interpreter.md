@@ -14,8 +14,8 @@ These are instructions for how to add a new built-in function to the MettaLog in
          (@param "String to be expanded")))
          (@return "Expression with a list of Chars"))
          (: stringToChars (-> String Expresson))
-;; Implemented from Interpreters
-```
+     ;; Implemented from Interpreters
+     ```
 
 2. **Implement the Function in `metta_eval.pl`:**
    - Add the implementation of the function to the `eval_20` predicate in `metta_eval.pl`.
