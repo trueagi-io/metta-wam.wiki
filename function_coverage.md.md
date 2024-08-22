@@ -28,7 +28,16 @@ NOTE: this was done by hand, and will have some errors.
 
 * **corelib_decl** Whether this is the subject of a `op_decl` clause in `src/canary/metta_corelib.pl`
 
-* **docs** Which of the files `src/canary/stdlib_mettalog.metta` (shown as stdlib_mettalog) or `src/canary/stdlib_minimal.metta` (shown as minimal) have documentation for this. It may be both.
+* **docs** Which of the files `src/canary/stdlib_mettalog.metta` (shown as `stdlib_mettalog`) or `src/canary/stdlib_minimal.metta` (shown as `minimal`) have documentation for this. It may be both.
 
 * **ticket** Ticket number in the github project.
 
+TODO: note what the test coverage is.
+
+## Columns from hyperion-experimental:
+
+* **Rust (rs)** whether the function is in `lib/src/metta/runner/stdlib.rs` (shown as `stdlib`), `lib/src/metta/runner/stdlib_minimal.rs` (shown as `stdlib_minimal`) or both. Got from looking at the `tref.register_token(...)` statments.
+
+* **Rust (metta)** whether the function is in `lib/src/metta/runner/stdlib.metta` (shown as `stdlib`), `lib/src/metta/runner/stdlib_minimal.metta` or both.
+
+* **Rust (py)** whether the function is in `python/hyperion/stdlib.py`. I looked at `OperationAtom(...)` for this.
