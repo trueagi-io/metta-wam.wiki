@@ -17,6 +17,7 @@ Here’s a summary of the main directories and files in the MeTTa project:
 - **[`src/mettalog/`](https://github.com/trueagi-io/metta-wam/tree/main/src/mettalog)**: Python Support files and configurations specific to the MeTTa language or logic system.
 - **[`swipl-devel/`](https://github.com/trueagi-io/metta-wam/tree/main/swipl-devel)**: Specific development files related to SWI-Prolog, possibly for advanced or custom configurations.
 - **[`tests/`](https://github.com/trueagi-io/metta-wam/tree/main/tests)**: Test cases and frameworks used to validate the code, including unit tests, integration tests, and regression tests.
+- **[`coverage`](https://github.com/trueagi-io/metta-wam/wiki/function_coverage.md)** Spreadsheet listing MeTTa Functions Across Source Files
 
 ### Root Directory
 
