@@ -45,13 +45,6 @@ The above two expressions are =@= alpha equivalent
 
 The above two expressions are == variable pointer equivalence 
 
-(let $c1 (-> (loves $x $y) (likes $x $y))
-(let $c2 (-> (loves $x $y) (likes $x $y))
-$c1 and $c2 are not same_term
-
-(let $c1 (-> (loves $x $y) (likes $x $y))
-(let $c2 $c1 ..)
-$c1 $c2 are same_term 
 ```
 IN PROGRESS:
 In the AssertEqual* commands with the ToResults version the second expression is not evaluated. I BELIEVE BOTH VERSIONS ARE SUBJECT TO NONDETERMINISM AND MULTIPLE OUTPUTS.  “Both do backchaining” ??
