@@ -32,7 +32,7 @@ These two statements, assertEqual and assertEqualToResult appear superficially s
 assertEqualToResult uses == which is a hard equal while assertEqual uses  =@= which is the alpha equivalent.
 
 The alpha equivalent =@=  means "if you rename the variables to their subjective meaning that the structures would be the same."
-while the ==  must pass pointer equality.
+The ==  must pass pointer equality.
 
 ```
 (= (loves $x $y) (likes $x $y))
