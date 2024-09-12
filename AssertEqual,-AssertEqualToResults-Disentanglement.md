@@ -46,7 +46,6 @@ The above two expressions are =@= alpha equivalent applicable to assertEqual.
 (= (loves $x $y) (likes $x $y))
 
 The above two expressions are == variable pointer equivalence applicable to assertEqualToResult.
-
 ```
 IN PROGRESS:
 I BELIEVE BOTH VERSIONS ARE SUBJECT TO NONDETERMINISM AND MULTIPLE OUTPUTS.  “Both do backchaining” ??
