@@ -1,4 +1,4 @@
-These two statements, assertEqual and assertEqualToResult appear superficially simple. In both, the first expression is evaluated and the result compared to the second expression. 
+These two statements, assertEqual and assertEqualToResult appear superficially simple. In both, the first expression is evaluated and the result compared to the second expression. However, crucial nuances exist as described below.
 
 
 ***
