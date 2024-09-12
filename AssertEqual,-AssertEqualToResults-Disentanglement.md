@@ -14,9 +14,6 @@ These two statements, assertEqual and assertEqualToResult appear superficially s
 ;; Implemented from Interpreters
 ```
 
-In the assertEqual, **both** expressions are evaluated.
-
-
 ***
 ```
 ;; Public MeTTa
@@ -29,5 +26,9 @@ In the assertEqual, **both** expressions are evaluated.
 (: assertEqualToResult (-> Atom Atom Atom))
 ;; Implemented from Interpreters
 ```
+
+
+In the assertEqual, **both** expressions are evaluated.
+
 
 In assertEqualToResult, the second expression is **not** evaluated. 
