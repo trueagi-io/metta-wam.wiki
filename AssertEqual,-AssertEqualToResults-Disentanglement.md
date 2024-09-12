@@ -1,4 +1,4 @@
-These two statements, assertEqual and assertEqualToResult, appear superficially simple. In both, the first expression is evaluated and the result compared to the second expression. In the assertEqual, **both** expressions are evaluated. In assertEqualToResult, the second expression is **not** evaluated. However, crucial nuances exist as described below.
+These two statements, assertEqual and assertEqualToResult, appear superficially simple. In both, the first expression is evaluated and the result compared to the second expression. In the assertEqual, **both** expressions are evaluated. In assertEqualToResult, the second expression is **not** evaluated. In both cases True is returned if equal, otherwise false. Importantly, crucial nuances exist as described below.
 
 
 ***
