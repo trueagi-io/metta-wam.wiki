@@ -32,3 +32,36 @@ In the assertEqual, **both** expressions are evaluated.
 
 
 In assertEqualToResult, the second expression is **not** evaluated. 
+
+assertEqualToResult uses ==
+assertEqual uses  =@=    ← ALPHA EQUIVALENT!!!!
+
+=@=  means "if you rename the variables to their subjective meaning that the strucutes would be the same"
+vs ==  compares things to pointer equality
+(= (loves $x $y) (likes $x $y))
+(= (loves $a $b) (likes $a $b))
+Above are   =@= alpha equivalent Edited
+(= (loves $x $y) (likes $x $y))
+(= (loves $x $y) (likes $x $y))
+Above are == variable pointer equivalence Edited
+
+NOTE: https://github.com/trueagi-io/hyperon-experimental/issues/744
+
+(= (loves $x $y) (likes $x $y))
+(= (loves $a $b) (likes $a $b))
+are   =@= alpha equivalent Edited
+(= (loves $x $y) (likes $x $y))
+(= (loves $x $y) (likes $x $y))
+are == variable pointer equivalence Edited
+(let $c1 (-> (loves $x $y) (likes $x $y))
+(let $c2 (-> (loves $x $y) (likes $x $y))
+   $c1 $c2 ..))
+are not same_term
+(let $c1 (-> (loves $x $y) (likes $x $y))
+(let $c2 $c1 ..)
+ $c1 $c2 are same_term Edited
+
+In the AssertEqual* commands with the ToResults version the second expression is not evaluated. I BELIEVE BOTH VERSIONS ARE SUBJECT TO NONDETERMINISM AND MULTIPLE OUTPUTS. Ben G apparently does not understand either. Monday’s long synch and last Friday’s coders (Sept 6th) meeting both had discussions of.  
+
+“Both do backchaining” ??
+
