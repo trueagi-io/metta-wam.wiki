@@ -38,26 +38,19 @@ The ==  must pass pointer equality.
 (= (loves $x $y) (likes $x $y))
 (= (loves $a $b) (likes $a $b))
 
-Above are   =@= alpha equivalent
+The above two expressions are =@= alpha equivalent
 
 (= (loves $x $y) (likes $x $y))
 
 (= (loves $x $y) (likes $x $y))
 
-Above are == variable pointer equivalence 
+The above two expressions exhibit == variable pointer equivalence 
 
-NOTE: 
-
-(= (loves $x $y) (likes $x $y))
-(= (loves $a $b) (likes $a $b))
-are   =@= alpha equivalent 
-(= (loves $x $y) (likes $x $y))
-(= (loves $x $y) (likes $x $y))
-are == variable pointer equivalence 
 (let $c1 (-> (loves $x $y) (likes $x $y))
 (let $c2 (-> (loves $x $y) (likes $x $y))
    $c1 $c2 ..))
 are not same_term
+
 (let $c1 (-> (loves $x $y) (likes $x $y))
 (let $c2 $c1 ..)
  $c1 $c2 are same_term 
