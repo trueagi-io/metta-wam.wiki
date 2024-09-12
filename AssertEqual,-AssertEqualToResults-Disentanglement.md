@@ -30,3 +30,4 @@ In the assertEqual, **both** expressions are evaluated.
 ;; Implemented from Interpreters
 ```
 
+In assertEqualToResult, the second expression is **not** evaluated. 
