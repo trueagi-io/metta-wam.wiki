@@ -1,4 +1,7 @@
-These two statements, assertEqual and assertEqualToResult appear superficially simple. The first expression is evaluated and the result compared to the second expression. 
+These two statements, assertEqual and assertEqualToResult appear superficially simple. In both, the first expression is evaluated and the result compared to the second expression. 
+
+
+***
 
 ;; Public MeTTa
 (@doc assertEqual
@@ -11,6 +14,9 @@ These two statements, assertEqual and assertEqualToResult appear superficially s
 ;; Implemented from Interpreters
 
 In the assertEqual, **both** expressions are evaluated.
+
+
+***
 
 ;; Public MeTTa
 (@doc assertEqualToResult
