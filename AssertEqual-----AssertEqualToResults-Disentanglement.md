@@ -18,7 +18,7 @@ In the assertEqual, **both** expressions are evaluated.
 
 
 ***
-
+```
 ;; Public MeTTa
 (@doc assertEqualToResult
   (@desc "Same as assertEqual but it doesn't evaluate second argument. Second argument is considered as a set of values of the first argument's evaluation")
@@ -28,5 +28,5 @@ In the assertEqual, **both** expressions are evaluated.
   (@return "Unit atom if both expression after evaluation is equal, error - otherwise"))
 (: assertEqualToResult (-> Atom Atom Atom))
 ;; Implemented from Interpreters
-
+```
 
