@@ -46,7 +46,7 @@ Above are   =@= alpha equivalent Edited
 
 Above are == variable pointer equivalence Edited
 
-NOTE: https://github.com/trueagi-io/hyperon-experimental/issues/744
+NOTE: 
 
 (= (loves $x $y) (likes $x $y))
 (= (loves $a $b) (likes $a $b))
@@ -60,9 +60,9 @@ are == variable pointer equivalence Edited
 are not same_term
 (let $c1 (-> (loves $x $y) (likes $x $y))
 (let $c2 $c1 ..)
- $c1 $c2 are same_term Edited
+ $c1 $c2 are same_term 
 ```
-In the AssertEqual* commands with the ToResults version the second expression is not evaluated. I BELIEVE BOTH VERSIONS ARE SUBJECT TO NONDETERMINISM AND MULTIPLE OUTPUTS. Ben G apparently does not understand either. Monday’s long synch and last Friday’s coders (Sept 6th) meeting both had discussions of.  
+IN PROGRESS:
+In the AssertEqual* commands with the ToResults version the second expression is not evaluated. I BELIEVE BOTH VERSIONS ARE SUBJECT TO NONDETERMINISM AND MULTIPLE OUTPUTS.  “Both do backchaining” ??
 
-“Both do backchaining” ??
-
+[Issue: Have assertEqual support alpha equivalence #744](https://github.com/trueagi-io/hyperon-experimental/issues/744)
