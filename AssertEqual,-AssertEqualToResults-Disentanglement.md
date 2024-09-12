@@ -47,6 +47,6 @@ The above two expressions are == variable pointer equivalence applicable to asse
 
 ```
 IN PROGRESS:
-In the AssertEqual* commands with the ToResults version the second expression is not evaluated. I BELIEVE BOTH VERSIONS ARE SUBJECT TO NONDETERMINISM AND MULTIPLE OUTPUTS.  “Both do backchaining” ??
+I BELIEVE BOTH VERSIONS ARE SUBJECT TO NONDETERMINISM AND MULTIPLE OUTPUTS.  “Both do backchaining” ??
 
 [Issue: Have assertEqual support alpha equivalence #744](https://github.com/trueagi-io/hyperon-experimental/issues/744)
