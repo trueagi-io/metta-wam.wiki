@@ -47,6 +47,6 @@ The above two expressions are =@= alpha equivalent applicable to assertEqual.
 
 The above two expressions are == variable pointer equivalence applicable to assertEqualToResult.
 ```
-Backtracking is relevant when making the comparisons of equality. The system will backtrack through the entire first argument evaluation and compare a resulting list to the second argument. With assertEqual both arguments are subject to backtracking and it is a softer comparison. However assertEqualToResult "freezes" the backtracking on the second argument.
+Backtracking is relevant when making the comparisons of equality. With assertEqual both arguments are subject to backtracking and it is a softer comparison. However assertEqualToResult "freezes" the backtracking on the second argument. This means that the system will backtrack through the entire first argument evaluation and compare a resulting list to the second argument taken literally (no backtracking).
 
 [Issue: Have assertEqual support alpha equivalence #744](https://github.com/trueagi-io/hyperon-experimental/issues/744)
