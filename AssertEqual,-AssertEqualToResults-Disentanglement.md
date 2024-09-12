@@ -1,4 +1,4 @@
-These two statements, assertEqual and assertEqualToResult, appear superficially simple. In both, the first expression is evaluated and the result compared to the second expression. In both cases True is returned if equal, otherwise False. Importantly, crucial nuances exist as described below.
+These two statements, assertEqual and assertEqualToResult, appear superficially simple. In both, the first expression is evaluated and the result compared to the second expression. In both cases True is returned if equal, otherwise False. However, a value of True is returned as '[()]' and False is an error. Importantly, crucial nuances exist as described below.
 
 In the assertEqual, **both** expressions are evaluated. In assertEqualToResult, the second expression is **not** evaluated. 
 
