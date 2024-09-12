@@ -47,7 +47,6 @@ The above two expressions are == variable pointer equivalence
 
 (let $c1 (-> (loves $x $y) (likes $x $y))
 (let $c2 (-> (loves $x $y) (likes $x $y))
-   $c1 $c2 ..))
 $c1 and $c2 are not same_term
 
 (let $c1 (-> (loves $x $y) (likes $x $y))
