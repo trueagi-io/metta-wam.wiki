@@ -2,7 +2,7 @@ These two statements, assertEqual and assertEqualToResult appear superficially s
 
 
 ***
-
+```
 ;; Public MeTTa
 (@doc assertEqual
   (@desc "Compares (sets of) results of evaluation of two expressions")
