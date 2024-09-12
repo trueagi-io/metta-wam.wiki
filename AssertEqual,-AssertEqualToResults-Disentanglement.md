@@ -38,12 +38,12 @@ The ==  must pass pointer equality.
 (= (loves $x $y) (likes $x $y))
 (= (loves $a $b) (likes $a $b))
 
-The above two expressions are =@= alpha equivalent
+The above two expressions are =@= alpha equivalent applicable to assertEqual.
 
 (= (loves $x $y) (likes $x $y))
 (= (loves $x $y) (likes $x $y))
 
-The above two expressions are == variable pointer equivalence 
+The above two expressions are == variable pointer equivalence applicable to assertEqualToResult.
 
 ```
 IN PROGRESS:
