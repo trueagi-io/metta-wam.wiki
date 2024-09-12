@@ -12,6 +12,7 @@ These two statements, assertEqual and assertEqualToResult appear superficially s
   (@return "Unit atom if both expression after evaluation is equal, error - otherwise"))
 (: assertEqual (-> Atom Atom Atom))
 ;; Implemented from Interpreters
+```
 
 In the assertEqual, **both** expressions are evaluated.
 
