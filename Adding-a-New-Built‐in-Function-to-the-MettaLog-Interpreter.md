@@ -18,7 +18,7 @@ These are instructions for how to add a new built-in function to the MettaLog in
      ```
 
 2. **Implement the Function in `metta_eval.pl`:**
-   - Add the implementation of the function to the `eval_20` predicate in `metta_eval.pl` (see [metta_eval wiki](https://github.com/trueagi-io/metta-wam/wiki/src-metta_eval.pl)
+   - Add the implementation of the function to the `eval_20` predicate in `metta_eval.pl`, see [metta_eval wiki](https://github.com/trueagi-io/metta-wam/wiki/src-metta_eval.pl)
   
    - Example:
      ```prolog
