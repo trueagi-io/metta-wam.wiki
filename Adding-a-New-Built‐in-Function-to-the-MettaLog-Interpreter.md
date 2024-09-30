@@ -27,15 +27,7 @@ These are instructions for how to add a new built-in function to the MettaLog in
           maplist(as_metta_char,Chars0,Chars).
      ```
 
-3. **Update the Help Documentation in `metta_ontology.pfc.pl`:**
-   - Add the function to the help documentation in `metta_ontology.pfc.pl`.
-   - Example:
-     ```prolog
-     properties('&corelib','stringToChars', [string_operations, qhelp("Convert a string to a list of chars."), string_to_chars]).
-     ```
-
-
-4. **Add Test Cases in a new file of form `'NewFunction.metta'`:**
+3. **Add Test Cases in a new file of form `'NewFunction.metta'`:**
    - Add within directory metta-wam/tests/baseline_compat/hyperon-mettalog_sanity/
    - Add relevant test cases to ensure the function behaves as expected.
    - Example test:
