@@ -85,7 +85,7 @@ These are instructions for how to add a new built-in function to the MettaLog in
 
 ### Acceptance Criteria
 
-- The new function is defined in `stdlib_mettalog.metta`, implemented in `metta_eval.pl`, documented in `metta_ontology.pfc.pl`, and tested.
+- The new function is defined in `stdlib_mettalog.metta`, implemented in `metta_eval.pl`, and tested.
 - All tests pass successfully, demonstrating that the function behaves as expected.
 
 ### Reference Documentation
