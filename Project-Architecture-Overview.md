@@ -109,41 +109,41 @@ In this architecture:
 To better understand how these components interact within the MeTTa system, here's a high-level flow of operations:
 
 1. **Startup and Initialization**
-   - The system begins by executing [`init.default.metta`](init.default.metta), which sets up the initial environment.
-   - Necessary modules and core libraries ([`corelib.metta`](corelib.metta), [`metta_corelib.pl`](metta_corelib.pl)) are loaded using [`metta_loader.pl`](metta_loader.pl).
+   - The system begins by executing [`init.default.metta`](../../main/init.default.metta), which sets up the initial environment.
+   - Necessary modules and core libraries ([`corelib.metta`](../../main/corelib.metta), [`metta_corelib.pl`](../../main/metta_corelib.pl)) are loaded using [`metta_loader.pl`](../../main/metta_loader.pl).
 
 2. **User Interaction via REPL or Script Execution**
-   - If the user engages with MeTTa interactively, [`metta_repl.pl`](metta_repl.pl) and [`repl.default.metta`](repl.default.metta) handle inputs and outputs.
+   - If the user engages with MeTTa interactively, [`metta_repl.pl`](../../main/metta_repl.pl) and [`repl.default.metta`](../../main/repl.default.metta) handle inputs and outputs.
    - For script execution, the interpreter processes MeTTa files directly.
 
 3. **Parsing Source Code**
-   - Source code is fed into [`metta_parser.pl`](metta_parser.pl), which parses it into internal representations.
-   - [`metta_convert.pl`](metta_convert.pl) may further process these representations for compatibility with the evaluator or compiler.
+   - Source code is fed into [`metta_parser.pl`](../../main/metta_parser.pl), which parses it into internal representations.
+   - [`metta_convert.pl`](../../main/metta_convert.pl) may further process these representations for compatibility with the evaluator or compiler.
 
 4. **Compilation or Interpretation**
    - **Compilation Path**:
-     - [`metta_compiler.pl`](metta_compiler.pl) compiles the code, using templates from [`metta_comp_templates.pl`](metta_comp_templates.pl).
+     - [`metta_compiler.pl`](../../main/metta_compiler.pl) compiles the code, using templates from [`metta_comp_templates.pl`](../../main/metta_comp_templates.pl).
    - **Interpretation Path**:
-     - [`metta_interp.pl`](metta_interp.pl) uses [`metta_eval.pl`](metta_eval.pl) to evaluate the parsed code directly.
+     - [`metta_interp.pl`](../../main/metta_interp.pl) uses [`metta_eval.pl`](../../main/metta_eval.pl) to evaluate the parsed code directly.
 
 5. **Runtime Execution**
-   - The runtime environment ([`metta_space.pl`](metta_space.pl), [`metta_subst.pl`](metta_subst.pl), [`metta_types.pl`](metta_types.pl)) manages variable scopes, type checking, and pattern matching during execution.
-   - Concurrency support is provided by [`metta_threads.pl`](metta_threads.pl) if needed.
+   - The runtime environment ([`metta_space.pl`](../../main/metta_space.pl), [`metta_subst.pl`](../../main/metta_subst.pl), [`metta_types.pl`](../../main/metta_types.pl)) manages variable scopes, type checking, and pattern matching during execution.
+   - Concurrency support is provided by [`metta_threads.pl`](../../main/metta_threads.pl) if needed.
 
 6. **Utilizing Core Libraries and Extensions**
-   - Core functions from [`corelib.metta`](corelib.metta) and [`metta_corelib.pl`](metta_corelib.pl) are available throughout execution.
-   - Logic programming features are accessed via [`metta_ontology.pfc.pl`](metta_ontology.pfc.pl), [`metta_pfc_base.pl`](metta_pfc_base.pl), and [`metta_pfc_support.pl`](metta_pfc_support.pl).
+   - Core functions from [`corelib.metta`](../../main/corelib.metta) and [`metta_corelib.pl`](../../main/metta_corelib.pl) are available throughout execution.
+   - Logic programming features are accessed via [`metta_ontology.pfc.pl`](../../main/metta_ontology.pfc.pl), [`metta_pfc_base.pl`](../../main/metta_pfc_base.pl), and [`metta_pfc_support.pl`](../../main/metta_pfc_support.pl).
    - Python interoperability is handled by the `metta_python` suite of files.
 
 7. **Output and Feedback**
-   - Results and outputs are formatted by [`metta_printer.pl`](metta_printer.pl) and displayed to the user.
-   - Debugging information (if enabled) is provided by [`metta_debug.pl`](metta_debug.pl).
+   - Results and outputs are formatted by [`metta_printer.pl`](../../main/metta_printer.pl) and displayed to the user.
+   - Debugging information (if enabled) is provided by [`metta_debug.pl`](../../main/metta_debug.pl).
 
 8. **Persistence and State Management**
-   - [`metta_persists.pl`](metta_persists.pl) allows the saving and loading of program states as needed.
+   - [`metta_persists.pl`](../../main/metta_persists.pl) allows the saving and loading of program states as needed.
 
 9. **Server Operations**
-   - If running in server mode, [`metta_server.pl`](metta_server.pl) manages client connections and request handling.
+   - If running in server mode, [`metta_server.pl`](../../main/metta_server.pl) manages client connections and request handling.
 
 ---
 
@@ -220,147 +220,147 @@ The MeTTa language system is structured to facilitate ease of use, extensibility
 
 The other directories and files in the project provide additional functionality and support. Each top-level directory is expandable, and the link is provided outside the spoiler.
 
-### **[`src`](src/): Main Source Code of the Project**
+### **[`src`](../../main/src/): Main Source Code of the Project**
 
 <details>
   <summary>Click to expand the <code>src</code> directory contents.</summary>
 
-#### **[`src/ext`](src/ext/): External Modules Interfacing with External Libraries**
+#### **[`src/ext`](../../main/src/ext/): External Modules Interfacing with External Libraries**
 
 These modules provide integration with external libraries and tools, extending the capabilities of the Metta system.
 
-- **[`bhv_binding.py`](src/ext/bhv_binding.py)**: Implements behavior bindings, potentially for integrating AI behavior models.
-- **[`dasgate.py`](src/ext/dasgate.py)**: Gateway to the Distributed Annotation System (DAS), used for accessing and integrating biological data.
-- **[`kwargsme.py`](src/ext/kwargsme.py)**: Experiments with PyTorch keyword arguments, potentially for machine learning applications.
-- **[`metta_repl.py`](src/ext/metta_repl.py)**: Interactive REPL for Metta written in Python, providing an alternative interface.
-- **[`neurospace.py`](src/ext/neurospace.py)**: Defines neural spaces for simulations, aiding in neural network modeling.
-- **[`numme.py`](src/ext/numme.py)**: Numerical experiments using NumPy, supporting mathematical computations.
-- **[`parse_torch_func_signatures.py`](src/ext/parse_torch_func_signatures.py)**: Parses PyTorch function signatures, facilitating integration with PyTorch.
-- **[`parsing_exceptions.py`](src/ext/parsing_exceptions.py)**: Handles parsing exceptions, improving error handling during code parsing.
-- **[`r.py`](src/ext/r.py)**: Utility script for resolution tasks, possibly related to logic programming.
-- **[`resolve.py`](src/ext/resolve.py)**: Implements resolution logic, essential for logical inference mechanisms.
-- **[`sql_space.py`](src/ext/sql_space.py)**: Provides SQL space integration, enabling database interactions.
-- **[`tm_test.py`](src/ext/tm_test.py)**: Test script for PyTorch models, useful for machine learning development.
-- **[`torchme.py`](src/ext/torchme.py)**: Script interfacing with PyTorch, aiding in deep learning tasks.
+- **[`bhv_binding.py`](../../main/src/ext/bhv_binding.py)**: Implements behavior bindings, potentially for integrating AI behavior models.
+- **[`dasgate.py`](../../main/src/ext/dasgate.py)**: Gateway to the Distributed Annotation System (DAS), used for accessing and integrating biological data.
+- **[`kwargsme.py`](../../main/src/ext/kwargsme.py)**: Experiments with PyTorch keyword arguments, potentially for machine learning applications.
+- **[`metta_repl.py`](../../main/src/ext/metta_repl.py)**: Interactive REPL for Metta written in Python, providing an alternative interface.
+- **[`neurospace.py`](../../main/src/ext/neurospace.py)**: Defines neural spaces for simulations, aiding in neural network modeling.
+- **[`numme.py`](../../main/src/ext/numme.py)**: Numerical experiments using NumPy, supporting mathematical computations.
+- **[`parse_torch_func_signatures.py`](../../main/src/ext/parse_torch_func_signatures.py)**: Parses PyTorch function signatures, facilitating integration with PyTorch.
+- **[`parsing_exceptions.py`](../../main/src/ext/parsing_exceptions.py)**: Handles parsing exceptions, improving error handling during code parsing.
+- **[`r.py`](../../main/src/ext/r.py)**: Utility script for resolution tasks, possibly related to logic programming.
+- **[`resolve.py`](../../main/src/ext/resolve.py)**: Implements resolution logic, essential for logical inference mechanisms.
+- **[`sql_space.py`](../../main/src/ext/sql_space.py)**: Provides SQL space integration, enabling database interactions.
+- **[`tm_test.py`](../../main/src/ext/tm_test.py)**: Test script for PyTorch models, useful for machine learning development.
+- **[`torchme.py`](../../main/src/ext/torchme.py)**: Script interfacing with PyTorch, aiding in deep learning tasks.
 
-#### **[`src/main`](src/main/): Contains the Last Known Good Version of the Source Code**
+#### **[`src/main`](../../main/src/main/): Contains the Last Known Good Version of the Source Code**
 
 This directory holds a stable version of the source code, ensuring that a working copy is available for reference or rollback.
 
-#### **[`src/metta_jupyter_kernel.py`](src/metta_jupyter_kernel.py)**: Implements a Jupyter Kernel for the Metta Language
+#### **[`src/metta_jupyter_kernel.py`](../../main/src/metta_jupyter_kernel.py)**: Implements a Jupyter Kernel for the Metta Language
 
 Allows Metta code to be executed within Jupyter notebooks, facilitating interactive development and data analysis.
 
-#### **[`src/mettalog`](src/mettalog/): Python Metta Logic Library for Logical Reasoning**
+#### **[`src/mettalog`](../../main/src/mettalog/): Python Metta Logic Library for Logical Reasoning**
 
 This library provides logical reasoning capabilities within the Metta environment.
 
-- **[`logic.py`](src/mettalog/logic.py)**: Core logic functions that implement fundamental logical operations.
-- **[`reasoning.py`](src/mettalog/reasoning.py)**: Reasoning algorithms that enable inference and deduction.
-- **[`utils.py`](src/mettalog/utils.py)**: Utility functions supporting the logic library.
+- **[`logic.py`](../../main/src/mettalog/logic.py)**: Core logic functions that implement fundamental logical operations.
+- **[`reasoning.py`](../../main/src/mettalog/reasoning.py)**: Reasoning algorithms that enable inference and deduction.
+- **[`utils.py`](../../main/src/mettalog/utils.py)**: Utility functions supporting the logic library.
 
 </details>
 
 ---
 
-### **[`docs`](docs/): Contains Project Documentation, Including User Guides and API References**
+### **[`docs`](../../main/docs/): Contains Project Documentation, Including User Guides and API References**
 
 <details>
   <summary>Contents</summary>
 
-- **[`user_guide.md`](docs/user_guide.md)**: Comprehensive guide for users, covering installation, usage, and best practices.
-- **[`api_reference.md`](docs/api_reference.md)**: Detailed API documentation, outlining functions, classes, and modules.
-- **[`developer_guide.md`](docs/developer_guide.md)**: Guidelines for developers contributing to the project, including coding standards and development workflows.
+- **[`user_guide.md`](../../main/docs/user_guide.md)**: Comprehensive guide for users, covering installation, usage, and best practices.
+- **[`api_reference.md`](../../main/docs/api_reference.md)**: Detailed API documentation, outlining functions, classes, and modules.
+- **[`developer_guide.md`](../../main/docs/developer_guide.md)**: Guidelines for developers contributing to the project, including coding standards and development workflows.
 
 </details>
 
 ---
 
-### **[`setup.py`](setup.py): Build Script Specifying How to Package and Install Project Components**
+### **[`setup.py`](../../main/setup.py): Build Script Specifying How to Package and Install Project Components**
 
 This script ensures that the project components are correctly packaged and installed, managing dependencies and configurations.
 
 ---
 
-### **[`notebooks`](notebooks/): Contains Jupyter Notebooks for Experimentation and Data Analysis**
+### **[`notebooks`](../../main/notebooks/): Contains Jupyter Notebooks for Experimentation and Data Analysis**
 
 <details>
   <summary>Contents</summary>
 
-- **[`experiment1.ipynb`](notebooks/experiment1.ipynb)**: Analysis of dataset X, showcasing data processing capabilities.
-- **[`visualization.ipynb`](notebooks/visualization.ipynb)**: Data visualization examples, illustrating how to create visual representations of data.
-- **[`from_das`](notebooks/from_das/)**: Demonstrations of data retrieval from the Distributed Annotation System (DAS).
-  - **[`das_example.ipynb`](notebooks/from_das/das_example.ipynb)**: Using DAS data, demonstrating how to access and utilize biological data.
-- **[`images`](notebooks/images/)**: Visual assets used in notebooks, such as charts and diagrams.
+- **[`experiment1.ipynb`](../../main/notebooks/experiment1.ipynb)**: Analysis of dataset X, showcasing data processing capabilities.
+- **[`visualization.ipynb`](../../main/notebooks/visualization.ipynb)**: Data visualization examples, illustrating how to create visual representations of data.
+- **[`from_das`](../../main/notebooks/from_das/)**: Demonstrations of data retrieval from the Distributed Annotation System (DAS).
+  - **[`das_example.ipynb`](../../main/notebooks/from_das/das_example.ipynb)**: Using DAS data, demonstrating how to access and utilize biological data.
+- **[`images`](../../main/notebooks/images/)**: Visual assets used in notebooks, such as charts and diagrams.
 
 </details>
 
 ---
 
-### **[`scripts`](scripts/): Utility Scripts for Data Processing, Testing, and Environment Setup**
+### **[`scripts`](../../main/scripts/): Utility Scripts for Data Processing, Testing, and Environment Setup**
 
 <details>
   <summary>Files</summary>
 
-- **[`Defragmenter.py`](scripts/Defragmenter.py)**: Defragments data files for optimization, improving performance.
-- **[`generate_allure_environment.py`](scripts/generate_allure_environment.py)**: Generates configurations for Allure reports, aiding in test reporting.
-- **[`generate_allure_executor.py`](scripts/generate_allure_executor.py)**: Creates executor configurations for Allure, facilitating test execution tracking.
-- **[`into_junit.py`](scripts/into_junit.py)**: Converts test results into JUnit format, standardizing test reporting.
+- **[`Defragmenter.py`](../../main/scripts/Defragmenter.py)**: Defragments data files for optimization, improving performance.
+- **[`generate_allure_environment.py`](../../main/scripts/generate_allure_environment.py)**: Generates configurations for Allure reports, aiding in test reporting.
+- **[`generate_allure_executor.py`](../../main/scripts/generate_allure_executor.py)**: Creates executor configurations for Allure, facilitating test execution tracking.
+- **[`into_junit.py`](../../main/scripts/into_junit.py)**: Converts test results into JUnit format, standardizing test reporting.
 
 </details>
 
 ---
 
-### **[`library`](library/): Reusable Code Modules and Libraries**
+### **[`library`](../../main/library/): Reusable Code Modules and Libraries**
 
 <details>
   <summary>Click to expand the <code>library</code> directory contents.</summary>
 
-#### **[`graphml`](library/graphml/): Scripts Related to the GraphML Format**
+#### **[`graphml`](../../main/library/graphml/): Scripts Related to the GraphML Format**
 
-- **[`ext_loader_graphml.pl`](library/graphml/ext_loader_graphml.pl)**: Parses GraphML files, enabling the import of graph data.
-- **[`tests`](library/graphml/tests/)**: Test cases for the GraphML loader, ensuring correct functionality.
+- **[`ext_loader_graphml.pl`](../../main/library/graphml/ext_loader_graphml.pl)**: Parses GraphML files, enabling the import of graph data.
+- **[`tests`](../../main/library/graphml/tests/)**: Test cases for the GraphML loader, ensuring correct functionality.
 
-#### **[`genome`](library/genome/): Prolog Scripts for Genomic Data Processing**
+#### **[`genome`](../../main/library/genome/): Prolog Scripts for Genomic Data Processing**
 
 Modules focused on processing genomic data, integrating with bioinformatics databases.
 
-- **[`chado_xml_loader.pl`](library/genome/chado_xml_loader.pl)**: Loads genomic data from Chado XML files, used in biological databases.
-- **[`das_classic_loader.pl`](library/genome/das_classic_loader.pl)**: Loads data using the DAS classic protocol, facilitating access to genomic annotations.
-- **[`ext_loader_csv.pl`](library/genome/ext_loader_csv.pl)**: Loads data from CSV files, a common format for biological data.
-- **[`ext_loader_fasta.pl`](library/genome/ext_loader_fasta.pl)**: Loads sequences from FASTA files, essential for genetic sequence data.
-- **[`ext_loader_gff.pl`](library/genome/ext_loader_gff.pl)**: Parses GFF files, another format for genomic annotations.
-- **[`ext_loader_json.pl`](library/genome/ext_loader_json.pl)**: Processes genomic data in JSON format.
-- **[`ext_loader_obo.pl`](library/genome/ext_loader_obo.pl)**: Handles OBO files, used for ontologies in biology.
-- **[`ext_loader_tsv.pl`](library/genome/ext_loader_tsv.pl)**: Loads data from TSV files.
-- **[`flybase_convert.pl`](library/genome/flybase_convert.pl)**: Converts FlyBase data, a database of Drosophila genetics.
-- **[`flybase_induced_types.pl`](library/genome/flybase_induced_types.pl)**: Generates induced types from FlyBase data, aiding in data classification.
-- **[`flybase_learn.pl`](library/genome/flybase_learn.pl)**: Implements learning algorithms using FlyBase data.
-- **[`flybase_loader.pl`](library/genome/flybase_loader.pl)**: Loads FlyBase data into the system.
-- **[`flybase_main.pl`](library/genome/flybase_main.pl)**: Main entry point for processing FlyBase data.
-- **[`flybase_scheme.pl`](library/genome/flybase_scheme.pl)**: Defines data structures for FlyBase data.
+- **[`chado_xml_loader.pl`](../../main/library/genome/chado_xml_loader.pl)**: Loads genomic data from Chado XML files, used in biological databases.
+- **[`das_classic_loader.pl`](../../main/library/genome/das_classic_loader.pl)**: Loads data using the DAS classic protocol, facilitating access to genomic annotations.
+- **[`ext_loader_csv.pl`](../../main/library/genome/ext_loader_csv.pl)**: Loads data from CSV files, a common format for biological data.
+- **[`ext_loader_fasta.pl`](../../main/library/genome/ext_loader_fasta.pl)**: Loads sequences from FASTA files, essential for genetic sequence data.
+- **[`ext_loader_gff.pl`](../../main/library/genome/ext_loader_gff.pl)**: Parses GFF files, another format for genomic annotations.
+- **[`ext_loader_json.pl`](../../main/library/genome/ext_loader_json.pl)**: Processes genomic data in JSON format.
+- **[`ext_loader_obo.pl`](../../main/library/genome/ext_loader_obo.pl)**: Handles OBO files, used for ontologies in biology.
+- **[`ext_loader_tsv.pl`](../../main/library/genome/ext_loader_tsv.pl)**: Loads data from TSV files.
+- **[`flybase_convert.pl`](../../main/library/genome/flybase_convert.pl)**: Converts FlyBase data, a database of Drosophila genetics.
+- **[`flybase_induced_types.pl`](../../main/library/genome/flybase_induced_types.pl)**: Generates induced types from FlyBase data, aiding in data classification.
+- **[`flybase_learn.pl`](../../main/library/genome/flybase_learn.pl)**: Implements learning algorithms using FlyBase data.
+- **[`flybase_loader.pl`](../../main/library/genome/flybase_loader.pl)**: Loads FlyBase data into the system.
+- **[`flybase_main.pl`](../../main/library/genome/flybase_main.pl)**: Main entry point for processing FlyBase data.
+- **[`flybase_scheme.pl`](../../main/library/genome/flybase_scheme.pl)**: Defines data structures for FlyBase data.
 
 </details>
 
 ---
 
-### **[`tests`](tests/): Various Test Suites to Ensure Correctness and Stability**
+### **[`tests`](../../main/tests/): Various Test Suites to Ensure Correctness and Stability**
 
 <details>
   <summary>Test Suites</summary>
 
-- **[`baseline_compat`](tests/baseline_compat/)**: Tests for baseline compatibility, ensuring fundamental functionalities work as expected.
-- **[`compiler_baseline`](tests/compiler_baseline/)**: Tests for compiler baseline functionality.
-- **[`direct_comp`](tests/direct_comp/)**: Tests for direct compilation processes without intermediate steps.
-- **[`extended_compat`](tests/extended_compat/)**: Tests for compatibility with extended features and modules.
-- **[`features`](tests/features/)**: Tests focused on specific features of the Metta language and system.
-- **[`flybase`](tests/flybase/)**: Tests related to the processing of FlyBase data.
-- **[`more-anti-regression`](tests/more-anti-regression/)**: Additional regression tests to catch unintended changes.
-- **[`nars_interp`](tests/nars_interp/)**: Tests for the NARS (Non-Axiomatic Reasoning System) interpreter integration.
-- **[`nars_w_comp`](tests/nars_w_comp/)**: Tests for NARS with compiler integrations, ensuring reasoning capabilities.
-- **[`performance`](tests/performance/)**: Performance measurement tests to benchmark system efficiency.
-- **[`python_compat`](tests/python_compat/)**: Tests for Python compatibility, verifying the integration between Metta and Python.
-- **[`timing`](tests/timing/)**: Scripts and tests focused on measuring execution times and performance metrics.
+- **[`baseline_compat`](../../main/tests/baseline_compat/)**: Tests for baseline compatibility, ensuring fundamental functionalities work as expected.
+- **[`compiler_baseline`](../../main/tests/compiler_baseline/)**: Tests for compiler baseline functionality.
+- **[`direct_comp`](../../main/tests/direct_comp/)**: Tests for direct compilation processes without intermediate steps.
+- **[`extended_compat`](../../main/tests/extended_compat/)**: Tests for compatibility with extended features and modules.
+- **[`features`](../../main/tests/features/)**: Tests focused on specific features of the Metta language and system.
+- **[`flybase`](../../main/tests/flybase/)**: Tests related to the processing of FlyBase data.
+- **[`more-anti-regression`](../../main/tests/more-anti-regression/)**: Additional regression tests to catch unintended changes.
+- **[`nars_interp`](../../main/tests/nars_interp/)**: Tests for the NARS (Non-Axiomatic Reasoning System) interpreter integration.
+- **[`nars_w_comp`](../../main/tests/nars_w_comp/)**: Tests for NARS with compiler integrations, ensuring reasoning capabilities.
+- **[`performance`](../../main/tests/performance/)**: Performance measurement tests to benchmark system efficiency.
+- **[`python_compat`](../../main/tests/python_compat/)**: Tests for Python compatibility, verifying the integration between Metta and Python.
+- **[`timing`](../../main/tests/timing/)**: Scripts and tests focused on measuring execution times and performance metrics.
 
 </details>
 
@@ -372,5 +372,6 @@ This detailed overview provides an in-depth look into the architecture and workf
 
 Understanding each component's role and how they interact enhances appreciation of the system's workflow and capabilities. This comprehensive guide serves as a valuable resource for both users and developers navigating and utilizing the Metta language processing system.
 
-For further clarification, refer to the [`docs`](docs/) directory or contact the development team.
+For further clarification, refer to the [`docs`](../../main/docs/) directory or contact the development team.
+
 
