@@ -1,192 +1,273 @@
 The Metta language processing system incorporates the **Atomspace blackboard** as its central knowledge representation and storage component. Atomspace, associated with OpenCog, is a powerful framework for storing symbolic structures—**atoms**—that represent concepts, code, or data. This integration allows for a flexible and semantic representation of knowledge, code, and logic within the system, making it more collaborative and decentralized.
 
-### **Adding New Source Code**
+# MeTTa Language System Architecture
 
-**Purpose:** Introduce new Metta source code into the system, often through the REPL or by loading files. The code is parsed and stored as atoms in Atomspace.
-
-- **Modules Involved:**
-  - **[`metta_repl.pl`](src/canary/metta_repl.pl):** Handles user inputs in the REPL environment, executing commands, and displaying results.
-  - **[`metta_corelib.pl`](src/canary/metta_corelib.pl):** Provides core functionalities and definitions essential for Metta programs.
-  - **[`metta_loader.pl`](src/canary/metta_loader.pl):** Manages inclusion of new source files, ensuring dependencies are loaded.
-  - **[`metta_parser.pl`](src/canary/metta_parser.pl):** Converts raw code into abstract syntax trees (ASTs) and stores them as atoms in Atomspace.
-  - **[`metta_printer.pl`](src/canary/metta_printer.pl):** Formats parsed code for debugging or further processing.
-  - **[`metta_convert.pl`](src/canary/metta_convert.pl):** Utilities for data representation conversions.
-
-**Atomspace Interaction:**
-
-- **Storage of Code Modules as Atoms:** New code is represented as atoms within Atomspace, enabling easy access and manipulation by other system components.
-- **Collaborative Access:** Different processes can read from and write to these atoms, facilitating a collaborative environment.
+Below is a detailed description of the MeTTa language system architecture, organized into major components and subcomponents. Each file is linked for easy navigation.
 
 ---
 
-### **Forward Chaining (PFC System)**
+## 1. Front-End
 
-**Purpose:** Use the forward chainer to decide what and how to recompile the code. It applies logical inference on the atoms stored in Atomspace to derive new information and determine the compilation process.
+**Purpose**: Handles the initial processing of MeTTa source code, including parsing and syntactic analysis, converting code into internal representations for further processing.
 
-- **Modules Involved:**
-  - **[`metta_ontology.pfc.pl`](src/canary/metta_ontology.pfc.pl):** Enriches code with ontological relationships, aiding in decision-making.
-  - **[`metta_pfc_base.pl`](src/canary/metta_pfc_base.pl):** Establishes foundational rules for the PFC system.
-  - **[`metta_pfc_support.pl`](src/canary/metta_pfc_support.pl):** Provides auxiliary functions for forward chaining.
-
-**Atomspace Interaction:**
-
-- **Reading and Writing to the Blackboard:** The forward chainer reads atoms representing code and knowledge, applies inference rules, and writes new atoms back into Atomspace.
-- **Dynamic Updates:** As new knowledge is inferred, Atomspace is updated, ensuring all components have access to the latest information.
-
----
-
-### **Compilation**
-
-**Purpose:** Transform code into executable forms based on the decisions made by the forward chainer. Compiled code is stored as atoms in Atomspace.
-
-- **Modules Involved:**
-  - **[`metta_compiler.pl`](src/canary/metta_compiler.pl):** Main compiler module orchestrating the compilation process.
-  - **[`metta_comp_templates.pl`](src/canary/metta_comp_templates.pl):** Contains templates for code generation.
-  - **[`metta_compiler_eval_for.pl`](src/canary/metta_compiler_eval_for.pl):** Compiles `for` loops and iterative constructs.
-  - **[`metta_compiler_inlining.pl`](src/canary/metta_compiler_inlining.pl):** Optimizes code by inlining functions.
-  - **[`metta_transpile.pl`](src/canary/metta_transpile.pl):** Translates Metta code into other languages or formats.
-
-**Atomspace Interaction:**
-
-- **Code Transformation:** The compiler reads code atoms, transforms them into executable code, and stores the results back into Atomspace.
-- **Versioning and History:** Atomspace can maintain different versions of code atoms, allowing for rollback and history tracking.
+- **Parser**
+  - **Files**:
+    - [`metta_parser.pl`](metta_parser.pl): Parses MeTTa source code into abstract syntax trees (ASTs) or other internal representations.
+    - [`metta_convert.pl`](metta_convert.pl): Converts parsed structures into formats suitable for evaluation or compilation.
+  - **Functionality**:
+    - Lexical analysis (if included within the parser).
+    - Syntax checking and validation.
+    - Generation of ASTs.
 
 ---
 
-### **Execution by Interpreter**
+## 2. Core Libraries and Standard Definitions
 
-**Purpose:** Execute compiled code, using Atomspace to manage runtime data and store execution results.
+**Purpose**: Provides foundational functions, definitions, and constructs essential for MeTTa programs and logical reasoning.
 
-- **Modules Involved:**
-  - **[`metta_interp.pl`](src/canary/metta_interp.pl):** Main interpreter executing compiled code atoms.
-  - **[`metta_eval.pl`](src/canary/metta_eval.pl):** Defines evaluation strategies.
-  - **[`metta_threads.pl`](src/canary/metta_threads.pl):** Implements concurrency support.
-  - **[`metta_space.pl`](src/canary/metta_space.pl):** Manages OpenCog Atomspace 2.0 integration.
-  - **[`metta_persists.pl`](src/canary/metta_persists.pl):** Provides state persistence.
-
-**Atomspace Interaction:**
-
-- **Dynamic Evaluation:** The interpreter reads executable code atoms from Atomspace and performs computations.
-- **Result Storage:** Execution results are written back into Atomspace as new atoms, making them available for further processing or analysis.
-- **Concurrency Management:** Multiple interpreter threads can interact with Atomspace concurrently, enabling parallel execution.
+- **Core Libraries**
+  - **MeTTa Core Library**
+    - [`corelib.metta`](corelib.metta): Core language constructs and standard functions written in MeTTa.
+    - [`corelib.metta.buffer~`](corelib.metta.buffer~): Backup file for `corelib.metta`.
+  - **Prolog Core Library**
+    - [`metta_corelib.pl`](metta_corelib.pl): Core predicates and functions implemented in Prolog to support MeTTa operations.
+- **Standard Libraries**
+  - **MettaLog Standard Library**
+    - [`stdlib_mettalog.metta`](stdlib_mettalog.metta): Standard predicates and functions for logical reasoning in MettaLog.
+    - [`stdlib_mettalog.metta.buffer~`](stdlib_mettalog.metta.buffer~): Backup file for `stdlib_mettalog.metta`.
 
 ---
 
-### **Utilities and Support**
+## 3. Interpreter and Compiler
 
-**Purpose:** Provide auxiliary functions, integrate with external systems, and ensure smooth operation. These utilities interact with Atomspace to extend the system's capabilities.
+**Purpose**: Translates MeTTa code into executable form and executes it, either by compiling or interpreting.
 
-- **Modules Involved:**
-  - **[`metta_server.pl`](src/canary/metta_server.pl):** Peer-to-peer distributed processing server.
-  - **[`metta_python.pl`](src/canary/metta_python.pl):** Integrates Python functionalities.
-  - **[`metta_python_override.py`](src/canary/metta_python_override.py), [`metta_python_override_new.py`](src/canary/metta_python_override_new.py):** Modify or extend Python integration.
-  - **[`metta_python_patcher.py`](src/canary/metta_python_patcher.py):** Patches Python modules at runtime.
-  - **[`metta_python_proxy.py`](src/canary/metta_python_proxy.py):** Facilitates communication between Metta and Python.
-  - **[`metta_types.pl`](src/canary/metta_types.pl):** Defines the Metta type system.
-  - **[`metta_utils.pl`](src/canary/metta_utils.pl):** Utility functions.
-  - **[`swi_support.pl`](src/canary/swi_support.pl):** SWI-Prolog compatibility layer.
-  - **[`metta_debug.pl`](src/canary/metta_debug.pl):** Debugging tools.
-  - **[`metta_testing.pl`](src/canary/metta_testing.pl):** Test cases and utilities.
-
-**Atomspace Interaction:**
-
-- **Integration with Subprocesses:**
-  - **Dynamic Invocation:** When atoms representing tasks require external processing (e.g., Python or Scheme code), the system invokes subprocesses.
-  - **Communication via Atomspace:** Data exchanged with subprocesses is stored in Atomspace, ensuring consistency.
-- **Data Conversion:**
-  - **Format Translation:** Utilities handle data conversion between Atomspace atoms and formats suitable for subprocesses or external systems.
-- **State Management:**
-  - **Persistence:** State and configurations are stored in Atomspace, allowing for consistent environments across sessions.
+- **Compiler**
+  - **Files**:
+    - [`metta_compiler.pl`](metta_compiler.pl): Compiles MeTTa code into an executable or intermediate form.
+    - [`metta_comp_templates.pl`](metta_comp_templates.pl): Templates used during the compilation process for code generation.
+  - **Functionality**:
+    - Code optimization.
+    - Bytecode or machine code generation (if applicable).
+- **Interpreter**
+  - **Files**:
+    - [`metta_interp.pl`](metta_interp.pl): Main interpreter integrating parsing and evaluation for executing MeTTa code.
+    - [`metta_eval.pl`](metta_eval.pl): Evaluates the internal representations of MeTTa code.
+  - **Functionality**:
+    - Direct execution of MeTTa code.
+    - Managing the execution context and environment.
 
 ---
 
-## **Key Components of the System**
+## 4. Runtime Environment
 
-### **Atomspace (Blackboard):**
+**Purpose**: Manages the execution context, including variable scopes, data storage, and runtime utilities.
 
-- **Central Repository:** Stores all code, data, and knowledge as atoms.
-- **Collaborative Access:** Enables different components to read and write shared information.
-- **Semantic Representation:** Atoms represent complex structures, relationships, and behaviors.
-
-### **Host System (Module Manager):**
-
-- **Code Management:** Reads modules from Atomspace and oversees their execution.
-- **Subprocess Coordination:** Manages the invocation of external subprocesses based on atom data.
-
-### **Dynamic Evaluation (MeTTa Interpreter):**
-
-- **Runtime Execution:** Interprets and executes code atoms.
-- **Metaprogramming Support:** Allows code to generate and manipulate other code at runtime, with changes reflected in Atomspace.
-
-### **Subprocesses (Python, Scheme, etc.):**
-
-- **External Execution Environments:** Handle tasks that require capabilities beyond the Metta interpreter.
-- **Result Integration:** Execution results are converted into atoms and stored back in Atomspace.
-
-### **Data Conversion Layer:**
-
-- **Format Translation:** Converts data between Atomspace representations and formats suitable for subprocesses.
-- **Consistency Maintenance:** Ensures that data remains accurate and usable across different system components.
+- **Execution Space**
+  - [`metta_space.pl`](metta_space.pl): Defines workspaces, scopes, and variable bindings.
+- **Substitution and Pattern Matching**
+  - [`metta_subst.pl`](metta_subst.pl): Handles variable substitution and pattern matching operations.
+- **Type System**
+  - [`metta_types.pl`](metta_types.pl): Implements the type system and type-checking mechanisms.
+- **Persistence**
+  - [`metta_persists.pl`](metta_persists.pl): Manages saving and loading of program states and data.
+- **Concurrency**
+  - [`metta_threads.pl`](metta_threads.pl): Provides threading and concurrency support.
 
 ---
 
-## **High-Level System Diagram**
+## 5. REPL (Read-Eval-Print Loop)
 
-While a visual diagram cannot be rendered here, the system architecture can be described in terms of interactions between components:
+**Purpose**: Facilitates interactive execution of MeTTa code, allowing users to input commands and receive immediate feedback.
 
-1. **User Interaction:**
-   - Users input code via the REPL or load files.
-   - Code is parsed into ASTs and stored as atoms in Atomspace.
-
-2. **Atomspace (Central Blackboard):**
-   - Serves as the shared knowledge base for all components.
-   - Stores code, data, execution results, and system states.
-
-3. **Forward Chainer:**
-   - Reads atoms from Atomspace.
-   - Applies inference rules to determine compilation needs.
-   - Updates Atomspace with new inference results.
-
-4. **Compiler:**
-   - Fetches code atoms from Atomspace.
-   - Compiles code and writes executable atoms back into Atomspace.
-
-5. **Interpreter:**
-   - Executes compiled code atoms.
-   - Stores runtime data and results back into Atomspace.
-
-6. **Subprocess Manager:**
-   - Detects when tasks require external execution.
-   - Invokes subprocesses (e.g., Python, Scheme) as needed.
-   - Handles data conversion between Atomspace and subprocesses.
-
-7. **Utilities and Support Modules:**
-   - Provide additional functionalities like debugging, testing, and integration.
-   - Interact with Atomspace for configuration and state management.
+- **REPL Implementation**
+  - [`metta_repl.pl`](metta_repl.pl): Implements the interactive shell environment in Prolog.
+- **Default REPL Script**
+  - [`repl.default.metta`](repl.default.metta): Default script defining REPL behaviors and startup routines.
 
 ---
 
-## **Benefits of Atomspace Integration**
+## 6. Debugging and Testing
 
-- **Centralized Knowledge Management:** All code and data are accessible from a unified location, simplifying coordination.
-- **Enhanced Collaboration:** Multiple processes can interact with the same data, enabling collaborative development and execution.
-- **Dynamic System Behavior:** The system can adapt at runtime, with code and data modifications immediately available to all components.
-- **Scalability:** Atomspace supports distributed architectures, allowing the system to scale across multiple nodes or environments.
-- **Advanced Reasoning Capabilities:** Leveraging Atomspace's strengths in knowledge representation, the system can perform complex logical inferences and reasoning tasks.
+**Purpose**: Provides tools for developers to debug and test MeTTa programs, ensuring reliability and correctness.
 
----
-
-## **Conclusion**
-
-By integrating the Atomspace blackboard into its architecture, the Metta language processing system achieves a robust, flexible, and collaborative environment for code development and execution. Atomspace serves as the backbone of the system, enabling seamless interaction between components, dynamic code manipulation, and integration with external processes.
-
-Understanding this architecture provides insight into how the various modules and processes work together within the Atomspace-centric framework, highlighting the system's capabilities in handling complex tasks efficiently.
+- **Debugging Tools**
+  - [`metta_debug.pl`](metta_debug.pl): Utilities for tracing execution, inspecting variables, and logging.
+- **Testing Framework**
+  - [`metta_testing.pl`](metta_testing.pl): Contains test cases and frameworks for validating language features.
 
 ---
 
-## **Further Assistance**
+## 7. Ontology and Logic Programming Integration
 
-If you have any questions or need additional clarification on specific components or their interactions within this updated architecture, feel free to ask. I'm here to provide detailed explanations or guide you through any aspect of the system.
+**Purpose**: Enhances MeTTa with logic programming capabilities, allowing for advanced reasoning and knowledge representation.
+
+- **Ontology Management**
+  - [`metta_ontology.pfc.pl`](metta_ontology.pfc.pl): Represents and manipulates ontologies using Prolog Forward Chaining.
+- **Prolog Forward Chaining Support**
+  - [`metta_pfc_base.pl`](metta_pfc_base.pl): Base definitions for PFC integration.
+  - [`metta_pfc_support.pl`](metta_pfc_support.pl): Additional utilities supporting PFC operations.
+
+---
+
+## 8. Python Integration
+
+**Purpose**: Enables interoperability between MeTTa and Python, allowing MeTTa code to utilize Python libraries and functions.
+
+- **Integration Layer**
+  - [`metta_python.pl`](metta_python.pl): Facilitates calls between MeTTa and Python within Prolog.
+- **Python Overrides and Patching**
+  - [`metta_python_override.py`](metta_python_override.py): Overrides Python behaviors for integration.
+  - [`metta_python_override_new.py`](metta_python_override_new.py): Updated version with enhancements.
+  - [`metta_python_patcher.py`](metta_python_patcher.py): Modifies Python code for compatibility.
+- **Python Proxy**
+  - [`metta_python_proxy.py`](metta_python_proxy.py): Manages communication and data exchange between MeTTa and Python.
+
+---
+
+## 9. Server and Networking
+
+**Purpose**: Allows MeTTa to operate as a server or service, handling network connections and client requests.
+
+- **Server Implementation**
+  - [`metta_server.pl`](metta_server.pl): Sets up the server environment for network interactions.
+
+---
+
+## 10. Utilities and Support Functions
+
+**Purpose**: Provides general-purpose functions and support for the MeTTa system, ensuring smooth operation across different platforms.
+
+- **Utility Functions**
+  - [`metta_utils.pl`](metta_utils.pl): Commonly used helper predicates and functions.
+- **Output Formatting**
+  - [`metta_printer.pl`](metta_printer.pl): Manages how data structures and results are formatted and displayed.
+- **SWI-Prolog Support**
+  - [`swi_support.pl`](swi_support.pl): Ensures compatibility with SWI-Prolog-specific features.
+
+---
+
+## 11. Initialization and Configuration
+
+**Purpose**: Handles the startup routines, configuration settings, and loading of necessary modules when MeTTa is launched.
+
+- **Initialization Scripts**
+  - [`init.default.metta`](init.default.metta): Default initialization script for setting up the environment.
+- **Loader**
+  - [`metta_loader.pl`](metta_loader.pl): Manages the loading of MeTTa files and dependencies.
+
+---
+
+## Interaction Flow
+
+To better understand how these components interact within the MeTTa system, here's a high-level flow of operations:
+
+1. **Startup and Initialization**
+   - The system begins by executing [`init.default.metta`](init.default.metta), which sets up the initial environment.
+   - Necessary modules and core libraries ([`corelib.metta`](corelib.metta), [`metta_corelib.pl`](metta_corelib.pl)) are loaded using [`metta_loader.pl`](metta_loader.pl).
+
+2. **User Interaction via REPL or Script Execution**
+   - If the user engages with MeTTa interactively, [`metta_repl.pl`](metta_repl.pl) and [`repl.default.metta`](repl.default.metta) handle inputs and outputs.
+   - For script execution, the interpreter processes MeTTa files directly.
+
+3. **Parsing Source Code**
+   - Source code is fed into [`metta_parser.pl`](metta_parser.pl), which parses it into internal representations.
+   - [`metta_convert.pl`](metta_convert.pl) may further process these representations for compatibility with the evaluator or compiler.
+
+4. **Compilation or Interpretation**
+   - **Compilation Path**:
+     - [`metta_compiler.pl`](metta_compiler.pl) compiles the code, using templates from [`metta_comp_templates.pl`](metta_comp_templates.pl).
+   - **Interpretation Path**:
+     - [`metta_interp.pl`](metta_interp.pl) uses [`metta_eval.pl`](metta_eval.pl) to evaluate the parsed code directly.
+
+5. **Runtime Execution**
+   - The runtime environment ([`metta_space.pl`](metta_space.pl), [`metta_subst.pl`](metta_subst.pl), [`metta_types.pl`](metta_types.pl)) manages variable scopes, type checking, and pattern matching during execution.
+   - Concurrency support is provided by [`metta_threads.pl`](metta_threads.pl) if needed.
+
+6. **Utilizing Core Libraries and Extensions**
+   - Core functions from [`corelib.metta`](corelib.metta) and [`metta_corelib.pl`](metta_corelib.pl) are available throughout execution.
+   - Logic programming features are accessed via [`metta_ontology.pfc.pl`](metta_ontology.pfc.pl), [`metta_pfc_base.pl`](metta_pfc_base.pl), and [`metta_pfc_support.pl`](metta_pfc_support.pl).
+   - Python interoperability is handled by the `metta_python` suite of files.
+
+7. **Output and Feedback**
+   - Results and outputs are formatted by [`metta_printer.pl`](metta_printer.pl) and displayed to the user.
+   - Debugging information (if enabled) is provided by [`metta_debug.pl`](metta_debug.pl).
+
+8. **Persistence and State Management**
+   - [`metta_persists.pl`](metta_persists.pl) allows the saving and loading of program states as needed.
+
+9. **Server Operations**
+   - If running in server mode, [`metta_server.pl`](metta_server.pl) manages client connections and request handling.
+
+---
+
+## System Architecture Diagram
+
+Below is a textual representation of the MeTTa system architecture, showing the relationships between components:
+
+```
+[ User Interface ]
+       |
+       V
+[ REPL (metta_repl.pl) ] -- [ REPL Script (repl.default.metta) ]
+       |
+       V
+[ Parser (metta_parser.pl) ] -- [ Converter (metta_convert.pl) ]
+       |
+       V
+[ Interpreter (metta_interp.pl) ] -- [ Compiler (metta_compiler.pl) ]
+       |                               |
+       V                               V
+[ Evaluator (metta_eval.pl) ]        [ Compilation Templates (metta_comp_templates.pl) ]
+       |
+       V
+[ Runtime Environment ]
+       |
+       |-- [ Execution Space (metta_space.pl) ]
+       |-- [ Substitution (metta_subst.pl) ]
+       |-- [ Type System (metta_types.pl) ]
+       |-- [ Concurrency (metta_threads.pl) ]
+       |
+[ Core Libraries ]
+       |
+       |-- [ corelib.metta ]
+       |-- [ metta_corelib.pl ]
+       |
+[ Extensions and Integrations ]
+       |
+       |-- [ Logic Programming ]
+       |     |-- [ metta_ontology.pfc.pl ]
+       |     |-- [ metta_pfc_base.pl ]
+       |     |-- [ metta_pfc_support.pl ]
+       |
+       |-- [ Python Integration ]
+             |-- [ metta_python.pl ]
+             |-- [ metta_python_override.py ]
+             |-- [ metta_python_patcher.py ]
+             |-- [ metta_python_proxy.py ]
+```
+
+---
+
+## Summary
+
+The MeTTa language system is structured to facilitate ease of use, extensibility, and powerful features for logical reasoning and interoperability. Here's a brief recap:
+
+- **Front-End**: Parses and prepares code for execution.
+- **Core Libraries**: Provide essential functions and definitions.
+- **Interpreter/Compiler**: Execute or compile code for running programs.
+- **Runtime Environment**: Manages execution contexts and supports runtime features.
+- **REPL**: Offers an interactive environment for code execution.
+- **Debugging/Testing**: Tools for ensuring code correctness.
+- **Extensions**: Enhances MeTTa with logic programming and Python interoperability.
+- **Server Support**: Allows MeTTa to function as a networked service.
+- **Utilities**: Additional support functions and compatibility layers.
+- **Initialization**: Handles startup routines and environment setup.
+
+---
+
+**Note**: The descriptions and architecture are based on standard naming conventions and typical functionalities associated with similar files in programming language implementations. For precise implementation details, please refer to the actual source code and official documentation.
+
 ---
 
 ## **Other Directories and Files**
