@@ -229,22 +229,6 @@ The other directories and files in the project provide additional functionality 
 
 #### **[`src/ext`](../blob/main/src/ext/): External Modules Interfacing with External Libraries**
 
-These modules provide integration with external libraries and tools, extending the capabilities of the Metta system.
-
-- **[`bhv_binding.py`](../blob/main/src/ext/bhv_binding.py)**: Implements behavior bindings, potentially for integrating AI behavior models.
-- **[`dasgate.py`](../blob/main/src/ext/dasgate.py)**: Gateway to the Distributed Annotation System (DAS), used for accessing and integrating biological data.
-- **[`kwargsme.py`](../blob/main/src/ext/kwargsme.py)**: Experiments with PyTorch keyword arguments, potentially for machine learning applications.
-- **[`metta_repl.py`](../blob/main/src/ext/metta_repl.py)**: Interactive REPL for Metta written in Python, providing an alternative interface.
-- **[`neurospace.py`](../blob/main/src/ext/neurospace.py)**: Defines neural spaces for simulations, aiding in neural network modeling.
-- **[`numme.py`](../blob/main/src/ext/numme.py)**: Numerical experiments using NumPy, supporting mathematical computations.
-- **[`parse_torch_func_signatures.py`](../blob/main/src/ext/parse_torch_func_signatures.py)**: Parses PyTorch function signatures, facilitating integration with PyTorch.
-- **[`parsing_exceptions.py`](../blob/main/src/ext/parsing_exceptions.py)**: Handles parsing exceptions, improving error handling during code parsing.
-- **[`r.py`](../blob/main/src/ext/r.py)**: Utility script for resolution tasks, possibly related to logic programming.
-- **[`resolve.py`](../blob/main/src/ext/resolve.py)**: Implements resolution logic, essential for logical inference mechanisms.
-- **[`sql_space.py`](../blob/main/src/ext/sql_space.py)**: Provides SQL space integration, enabling database interactions.
-- **[`tm_test.py`](../blob/main/src/ext/tm_test.py)**: Test script for PyTorch models, useful for machine learning development.
-- **[`torchme.py`](../blob/main/src/ext/torchme.py)**: Script interfacing with PyTorch, aiding in deep learning tasks.
-
 #### **[`src/main`](../blob/main/src/main/): Contains the Last Known Good Version of the Source Code**
 
 This directory holds a stable version of the source code, ensuring that a working copy is available for reference or rollback.
@@ -254,12 +238,6 @@ This directory holds a stable version of the source code, ensuring that a workin
 Allows Metta code to be executed within Jupyter notebooks, facilitating interactive development and data analysis.
 
 #### **[`src/mettalog`](../blob/main/src/mettalog/): Python Metta Logic Library for Logical Reasoning**
-
-This library provides logical reasoning capabilities within the Metta environment.
-
-- **[`logic.py`](../blob/main/src/mettalog/logic.py)**: Core logic functions that implement fundamental logical operations.
-- **[`reasoning.py`](../blob/main/src/mettalog/reasoning.py)**: Reasoning algorithms that enable inference and deduction.
-- **[`utils.py`](../blob/main/src/mettalog/utils.py)**: Utility functions supporting the logic library.
 
 </details>
 
