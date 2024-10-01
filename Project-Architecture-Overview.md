@@ -1,3 +1,96 @@
+## Interaction Flow
+
+To better understand how these components interact within the MeTTa system, here's a high-level flow of operations:
+
+1. **Startup and Initialization**
+   - The system begins by executing [`init.default.metta`](../blob/main/src/canary/init.default.metta), which sets up the initial environment.
+   - Necessary modules and core libraries ([`corelib.metta`](../blob/main/src/canary/corelib.metta), [`metta_corelib.pl`](../blob/main/src/canary/metta_corelib.pl)) are loaded using [`metta_loader.pl`](../blob/main/src/canary/metta_loader.pl).
+
+2. **User Interaction via REPL or Script Execution**
+   - If the user engages with MeTTa interactively, [`metta_repl.pl`](../blob/main/src/canary/metta_repl.pl) and [`repl.default.metta`](../blob/main/src/canary/repl.default.metta) handle inputs and outputs.
+   - For script execution, the interpreter processes MeTTa files directly.
+
+3. **Parsing Source Code**
+   - Source code is fed into [`metta_parser.pl`](../blob/main/src/canary/metta_parser.pl), which parses it into internal representations.
+   - [`metta_convert.pl`](../blob/main/src/canary/metta_convert.pl) may further process these representations for compatibility with the evaluator or compiler.
+
+4. **Compilation or Interpretation**
+   - **Compilation Path**:
+     - [`metta_compiler.pl`](../blob/main/src/canary/metta_compiler.pl) compiles the code, using templates from [`metta_comp_templates.pl`](../blob/main/src/canary/metta_comp_templates.pl).
+   - **Interpretation Path**:
+     - [`metta_interp.pl`](../blob/main/src/canary/metta_interp.pl) uses [`metta_eval.pl`](../blob/main/src/canary/metta_eval.pl) to evaluate the parsed code directly.
+
+5. **Runtime Execution**
+   - The runtime environment ([`metta_space.pl`](../blob/main/src/canary/metta_space.pl), [`metta_subst.pl`](../blob/main/src/canary/metta_subst.pl), [`metta_types.pl`](../blob/main/src/canary/metta_types.pl)) manages variable scopes, type checking, and pattern matching during execution.
+   - Concurrency support is provided by [`metta_threads.pl`](../blob/main/src/canary/metta_threads.pl) if needed.
+
+6. **Utilizing Core Libraries and Extensions**
+   - Core functions from [`corelib.metta`](../blob/main/src/canary/corelib.metta) and [`metta_corelib.pl`](../blob/main/src/canary/metta_corelib.pl) are available throughout execution.
+   - Logic programming features are accessed via [`metta_ontology.pfc.pl`](../blob/main/src/canary/metta_ontology.pfc.pl), [`metta_pfc_base.pl`](../blob/main/src/canary/metta_pfc_base.pl), and [`metta_pfc_support.pl`](../blob/main/src/canary/metta_pfc_support.pl).
+   - Python interoperability is handled by the `metta_python` suite of files.
+
+7. **Output and Feedback**
+   - Results and outputs are formatted by [`metta_printer.pl`](../blob/main/src/canary/metta_printer.pl) and displayed to the user.
+   - Debugging information (if enabled) is provided by [`metta_debug.pl`](../blob/main/src/canary/metta_debug.pl).
+
+8. **Persistence and State Management**
+   - [`metta_persists.pl`](../blob/main/src/canary/metta_persists.pl) allows the saving and loading of program states as needed.
+
+9. **Server Operations**
+   - If running in server mode, [`metta_server.pl`](../blob/main/src/canary/metta_server.pl) manages client connections and request handling.
+
+---
+
+## System Architecture Diagram
+
+Below is a textual representation of the MeTTa system architecture, showing the relationships between components:
+
+```
+[ User Interface ]
+       |
+       V
+[ REPL (metta_repl.pl) ] -- [ REPL Script (repl.default.metta) ]
+       |
+       V
+[ Parser (metta_parser.pl) ] -- [ Converter (metta_convert.pl) ]
+       |
+       V
+[ Interpreter (metta_interp.pl) ] -- [ Compiler (metta_compiler.pl) ]
+       |                               |
+       V                               V
+[ Evaluator (metta_eval.pl) ]        [ Compilation Templates (metta_comp_templates.pl) ]
+       |
+       V
+[ Runtime Environment ]
+       |
+       |-- [ Execution Space (metta_space.pl) ]
+       |-- [ Substitution (metta_subst.pl) ]
+       |-- [ Type System (metta_types.pl) ]
+       |-- [ Concurrency (metta_threads.pl) ]
+       |
+[ Core Libraries ]
+       |
+       |-- [ corelib.metta ]
+       |-- [ metta_corelib.pl ]
+       |
+[ Extensions and Integrations ]
+       |
+       |-- [ Logic Programming ]
+       |     |-- [ metta_ontology.pfc.pl ]
+       |     |-- [ metta_pfc_base.pl ]
+       |     |-- [ metta_pfc_support.pl ]
+       |
+       |-- [ Python Integration ]
+             |-- [ metta_python.pl ]
+             |-- [ metta_python_override.py ]
+             |-- [ metta_python_patcher.py ]
+             |-- [ metta_python_proxy.py ]
+```
+
+---
+
+
+
 ### System Architecture Explanation for Rule-Based MeTTa
 
 In this system, the architecture revolves around a **rule-based pattern matching engine** that leverages **MeTTa's meta-programming capabilities**. The system is designed to evaluate expressions dynamically by matching patterns against defined rules. The rules dictate how specific operations, like arithmetic, are handled within the system.
@@ -104,97 +197,6 @@ In this architecture:
 - **The Rule-Based Pattern Matching Engine** handles the transformation of input expressions based on predefined rules.
 - **The Dynamic Evaluation Component (MeTTa Interpreter)** evaluates the transformed expressions and computes the results.
 - The architecture is extensible to handle more complex interactions, such as integrating external **subprocesses** (like Python or Scheme) for specialized computations, managed by a **module manager** and **subprocess manager**.
-## Interaction Flow
-
-To better understand how these components interact within the MeTTa system, here's a high-level flow of operations:
-
-1. **Startup and Initialization**
-   - The system begins by executing [`init.default.metta`](../blob/main/src/canary/init.default.metta), which sets up the initial environment.
-   - Necessary modules and core libraries ([`corelib.metta`](../blob/main/src/canary/corelib.metta), [`metta_corelib.pl`](../blob/main/src/canary/metta_corelib.pl)) are loaded using [`metta_loader.pl`](../blob/main/src/canary/metta_loader.pl).
-
-2. **User Interaction via REPL or Script Execution**
-   - If the user engages with MeTTa interactively, [`metta_repl.pl`](../blob/main/src/canary/metta_repl.pl) and [`repl.default.metta`](../blob/main/src/canary/repl.default.metta) handle inputs and outputs.
-   - For script execution, the interpreter processes MeTTa files directly.
-
-3. **Parsing Source Code**
-   - Source code is fed into [`metta_parser.pl`](../blob/main/src/canary/metta_parser.pl), which parses it into internal representations.
-   - [`metta_convert.pl`](../blob/main/src/canary/metta_convert.pl) may further process these representations for compatibility with the evaluator or compiler.
-
-4. **Compilation or Interpretation**
-   - **Compilation Path**:
-     - [`metta_compiler.pl`](../blob/main/src/canary/metta_compiler.pl) compiles the code, using templates from [`metta_comp_templates.pl`](../blob/main/src/canary/metta_comp_templates.pl).
-   - **Interpretation Path**:
-     - [`metta_interp.pl`](../blob/main/src/canary/metta_interp.pl) uses [`metta_eval.pl`](../blob/main/src/canary/metta_eval.pl) to evaluate the parsed code directly.
-
-5. **Runtime Execution**
-   - The runtime environment ([`metta_space.pl`](../blob/main/src/canary/metta_space.pl), [`metta_subst.pl`](../blob/main/src/canary/metta_subst.pl), [`metta_types.pl`](../blob/main/src/canary/metta_types.pl)) manages variable scopes, type checking, and pattern matching during execution.
-   - Concurrency support is provided by [`metta_threads.pl`](../blob/main/src/canary/metta_threads.pl) if needed.
-
-6. **Utilizing Core Libraries and Extensions**
-   - Core functions from [`corelib.metta`](../blob/main/src/canary/corelib.metta) and [`metta_corelib.pl`](../blob/main/src/canary/metta_corelib.pl) are available throughout execution.
-   - Logic programming features are accessed via [`metta_ontology.pfc.pl`](../blob/main/src/canary/metta_ontology.pfc.pl), [`metta_pfc_base.pl`](../blob/main/src/canary/metta_pfc_base.pl), and [`metta_pfc_support.pl`](../blob/main/src/canary/metta_pfc_support.pl).
-   - Python interoperability is handled by the `metta_python` suite of files.
-
-7. **Output and Feedback**
-   - Results and outputs are formatted by [`metta_printer.pl`](../blob/main/src/canary/metta_printer.pl) and displayed to the user.
-   - Debugging information (if enabled) is provided by [`metta_debug.pl`](../blob/main/src/canary/metta_debug.pl).
-
-8. **Persistence and State Management**
-   - [`metta_persists.pl`](../blob/main/src/canary/metta_persists.pl) allows the saving and loading of program states as needed.
-
-9. **Server Operations**
-   - If running in server mode, [`metta_server.pl`](../blob/main/src/canary/metta_server.pl) manages client connections and request handling.
-
----
-
-## System Architecture Diagram
-
-Below is a textual representation of the MeTTa system architecture, showing the relationships between components:
-
-```
-[ User Interface ]
-       |
-       V
-[ REPL (metta_repl.pl) ] -- [ REPL Script (repl.default.metta) ]
-       |
-       V
-[ Parser (metta_parser.pl) ] -- [ Converter (metta_convert.pl) ]
-       |
-       V
-[ Interpreter (metta_interp.pl) ] -- [ Compiler (metta_compiler.pl) ]
-       |                               |
-       V                               V
-[ Evaluator (metta_eval.pl) ]        [ Compilation Templates (metta_comp_templates.pl) ]
-       |
-       V
-[ Runtime Environment ]
-       |
-       |-- [ Execution Space (metta_space.pl) ]
-       |-- [ Substitution (metta_subst.pl) ]
-       |-- [ Type System (metta_types.pl) ]
-       |-- [ Concurrency (metta_threads.pl) ]
-       |
-[ Core Libraries ]
-       |
-       |-- [ corelib.metta ]
-       |-- [ metta_corelib.pl ]
-       |
-[ Extensions and Integrations ]
-       |
-       |-- [ Logic Programming ]
-       |     |-- [ metta_ontology.pfc.pl ]
-       |     |-- [ metta_pfc_base.pl ]
-       |     |-- [ metta_pfc_support.pl ]
-       |
-       |-- [ Python Integration ]
-             |-- [ metta_python.pl ]
-             |-- [ metta_python_override.py ]
-             |-- [ metta_python_patcher.py ]
-             |-- [ metta_python_proxy.py ]
-```
-
----
-
 ## Summary
 
 The MeTTa language system is structured to facilitate ease of use, extensibility, and powerful features for logical reasoning and interoperability. Here's a brief recap:
