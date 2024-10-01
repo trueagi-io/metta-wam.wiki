@@ -2,7 +2,7 @@
 
 This page is intended for developers who are contributing to or extending the MeTTa project. It provides an overview of the project structure, key directories, and files to help you navigate and understand the codebase.
 
-## Project Structure Overview
+## [Project Architecture Overview](Project-Architecture-Overview) <- Link
 
 Here’s a summary of the main directories and files in the MeTTa project:
 
