@@ -265,19 +265,6 @@ This library provides logical reasoning capabilities within the Metta environmen
 
 ---
 
-### **[`docs`](../blob/main/docs/): Contains Project Documentation, Including User Guides and API References**
-
-<details>
-  <summary>Contents</summary>
-
-- **[`user_guide.md`](../blob/main/docs/user_guide.md)**: Comprehensive guide for users, covering installation, usage, and best practices.
-- **[`api_reference.md`](../blob/main/docs/api_reference.md)**: Detailed API documentation, outlining functions, classes, and modules.
-- **[`developer_guide.md`](../blob/main/docs/developer_guide.md)**: Guidelines for developers contributing to the project, including coding standards and development workflows.
-
-</details>
-
----
-
 ### **[`setup.py`](../blob/main/setup.py): Build Script Specifying How to Package and Install Project Components**
 
 This script ensures that the project components are correctly packaged and installed, managing dependencies and configurations.
