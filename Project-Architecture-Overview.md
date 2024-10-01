@@ -265,36 +265,14 @@ This library provides logical reasoning capabilities within the Metta environmen
 
 ---
 
-### **[`setup.py`](../blob/main/setup.py): Build Script Specifying How to Package and Install Project Components**
-
-This script ensures that the project components are correctly packaged and installed, managing dependencies and configurations.
-
----
-
 ### **[`notebooks`](../blob/main/notebooks/): Contains Jupyter Notebooks for Experimentation and Data Analysis**
 
 <details>
   <summary>Contents</summary>
 
-- **[`experiment1.ipynb`](../blob/main/notebooks/experiment1.ipynb)**: Analysis of dataset X, showcasing data processing capabilities.
-- **[`visualization.ipynb`](../blob/main/notebooks/visualization.ipynb)**: Data visualization examples, illustrating how to create visual representations of data.
+of data.
 - **[`from_das`](../blob/main/notebooks/from_das/)**: Demonstrations of data retrieval from the Distributed Annotation System (DAS).
   - **[`das_example.ipynb`](../blob/main/notebooks/from_das/das_example.ipynb)**: Using DAS data, demonstrating how to access and utilize biological data.
-- **[`images`](../blob/main/notebooks/images/)**: Visual assets used in notebooks, such as charts and diagrams.
-
-</details>
-
----
-
-### **[`scripts`](../blob/main/scripts/): Utility Scripts for Data Processing, Testing, and Environment Setup**
-
-<details>
-  <summary>Files</summary>
-
-- **[`Defragmenter.py`](../blob/main/scripts/Defragmenter.py)**: Defragments data files for optimization, improving performance.
-- **[`generate_allure_environment.py`](../blob/main/scripts/generate_allure_environment.py)**: Generates configurations for Allure reports, aiding in test reporting.
-- **[`generate_allure_executor.py`](../blob/main/scripts/generate_allure_executor.py)**: Creates executor configurations for Allure, facilitating test execution tracking.
-- **[`into_junit.py`](../blob/main/scripts/into_junit.py)**: Converts test results into JUnit format, standardizing test reporting.
 
 </details>
 
