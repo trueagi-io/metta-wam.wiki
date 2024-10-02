@@ -1,7 +1,3 @@
-# MeTTa Language Overview
-
-## Part 1: Extended State and Environment
-
 ### 1.1 Extended State Representation
 
 In MeTTa, the state of a running program is represented as a complex tuple that encapsulates the entire execution context. This tuple includes:
