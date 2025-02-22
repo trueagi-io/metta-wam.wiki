@@ -1,5 +1,15 @@
 ### **🔍 How We Use Each Repo & Its Branches**
 
+
+
+| **URL**                                                                                         | **Name**                                | **Mettalog PRs** | **Test PRs** | **Runs Test Commit** | **Runs Tests Nightly** |
+|-------------------------------------------------------------------------------------------------|-----------------------------------------|-------------------|-----------------------|------------------|--------------------|
+| [trueagi-io/metta-wam](https://github.com/trueagi-io/metta-wam/)                                | **TrueAGI MeTTaLog Development**        | [x]               | []                   | []               | []                 |
+| [logicmoo/metta-wam](https://github.com/logicmoo/metta-wam/)                                    | **MeTTa Unstable Development**          | [x]               | []                    | [x](optional)               | []                |
+| [logicmoo/metta-testsuite](https://github.com/logicmoo/metta-testsuite/)                        | **MeTTa Test Suite**                    | []                | [x]                   | []              | [x]                |
+
+
+
 | **Repository** | **Primary Purpose** | **Intended Branches** | **Why It’s Separate?** | **Repo URL** |
 | --- | --- | --- | --- | --- |
 | **TrueAGI MeTTaLog Repo** | Official MeTTaLog source code | `master`, `constraints` | The **lightest repo (~20MB)**, contains **only code** | [https://github.com/trueagi-io/metta-wam/](https://github.com/trueagi-io/metta-wam/) |
