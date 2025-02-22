@@ -1,3 +1,11 @@
+### 🔍 Repository Overview
+
+| **URL**                                                                                         | **Name**                                | **Primary Purpose**             | **Intended Branches**                                   | **Mettalog PRs** | **Test PRs** | **Runs Test on Commit** | **Runs Tests Nightly** |
+|-------------------------------------------------------------------------------------------------|-----------------------------------------|---------------------------------|---------------------------------------------------------|------------------|--------------|-------------------------|------------------------|
+| [trueagi-io/metta-wam](https://github.com/trueagi-io/metta-wam/)                                | **TrueAGI MeTTaLog Development**        | Official MeTTaLog Source         | `master`, `constraints`                                 | ✅               |            |                       |                      |
+| [logicmoo/metta-wam](https://github.com/logicmoo/metta-wam/)                                    | **MeTTa Unstable Development**          | Active Development (compiler, LSP, interpreter, features) | `master`, `development`, `canary`, `constraints`, `roy_dev`, `douglasdev`, etc. | ✅               |            | ⚠️ (Optional)           |                      |
+| [logicmoo/metta-testsuite](https://github.com/logicmoo/metta-testsuite/)                        | **MeTTa Test Suite**                    | Stores **all test logs/results** | `master`, `development`, `test-results`, CI/CD branches` |                | ✅           |                       | ✅                     |
+
 ### 🔹 Explanation of Columns
 - **URL**: Link to the GitHub repository.
 - **Name**: Short descriptive label for the repository.
@@ -19,11 +27,3 @@
   - If merged into `metta-wam`, the repo would **bloat to 3GB+**.
 
 ---
-
-### 🔍 Repository Overview
-
-| **URL**                                                                                         | **Name**                                | **Primary Purpose**             | **Intended Branches**                                   | **Mettalog PRs** | **Test PRs** | **Runs Test on Commit** | **Runs Tests Nightly** |
-|-------------------------------------------------------------------------------------------------|-----------------------------------------|---------------------------------|---------------------------------------------------------|------------------|--------------|-------------------------|------------------------|
-| [trueagi-io/metta-wam](https://github.com/trueagi-io/metta-wam/)                                | **TrueAGI MeTTaLog Development**        | Official MeTTaLog Source         | `master`, `constraints`                                 | ✅               | ❌           | ❌                      | ❌                     |
-| [logicmoo/metta-wam](https://github.com/logicmoo/metta-wam/)                                    | **MeTTa Unstable Development**          | Active Development (compiler, LSP, interpreter, features) | `master`, `development`, `canary`, `constraints`, `roy_dev`, `douglasdev`, etc. | ✅               | ❌           | ⚠️ (Optional)           | ❌                     |
-| [logicmoo/metta-testsuite](https://github.com/logicmoo/metta-testsuite/)                        | **MeTTa Test Suite**                    | Stores **all test logs/results** | `master`, `development`, `test-results`, CI/CD branches` | ❌               | ✅           | ❌                      | ✅                     |
