@@ -3,13 +3,13 @@
 | **URL**                                                                                         | **Name**                                | **Primary Purpose**             | **Intended Branches**                                   | **Mettalog PRs** | **Test PRs** | **Runs Test on Commit** | **Runs Tests Nightly** |
 |-------------------------------------------------------------------------------------------------|-----------------------------------------|---------------------------------|---------------------------------------------------------|------------------|--------------|-------------------------|------------------------|
 | [trueagi-io/metta-wam](https://github.com/trueagi-io/metta-wam/)                                | **TrueAGI MeTTaLog Development**        | Official MeTTaLog Source         | `master`, `constraints`                                 | ✅               |            |                       |                      |
-| [logicmoo/metta-wam](https://github.com/logicmoo/metta-wam/)                                    | **MeTTa Unstable Development**          | Active Development (compiler, LSP, interpreter, features) | `master`, `constraints`, `roy_dev`, `canary`, etc. | ✅               |            | ⚠️ (Optional)           |                      |
+| [logicmoo/metta-wam](https://github.com/logicmoo/metta-wam/)                                    | **Unstable MeTTaLog Development**          | Active Development (compiler, LSP, interpreter, features) | `master`, `constraints`, `roy_dev`, `canary`, etc. | ✅               |            | ⚠️ (Optional)           |                      |
 | [logicmoo/metta-testsuite](https://github.com/logicmoo/metta-testsuite/)                        | **MeTTa Test Suite**                    | Stores **all test logs/results** | `master`, `development`, `test-results`, CI/CD branches` |                | ✅           |             ✅          | ✅                     |
 
 
 - **TrueAGI MeTTaLog Development**  
   - The **lightest repo (~20MB)**, containing **only source code** to keep cloning and syncing fast.
-- **MeTTa Heavy Development**  
+- **MeTTaLog Heavy Feature Development**  
   - Stores **active development branches** where features and changes are worked on.
   - **Doesn’t run tests on every commit** to avoid excessive logs bloating the repo.
 - **MeTTa Test Suite**  
