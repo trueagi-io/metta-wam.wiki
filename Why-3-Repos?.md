@@ -5,7 +5,6 @@
 | **TrueAGI MeTTaLog Repo** | Official MeTTaLog source code | `master`, `constraints` | The **lightest repo (~20MB)**, contains **only code** | [https://github.com/trueagi-io/metta-wam/](https://github.com/trueagi-io/metta-wam/) |
 | **LogicMoo MeTTa Compiler/Interpreter Repo** | Active development of compiler, LSP, interpreter, and features | `master`, `development`, `canary`, `constraints`, `roy_dev`, `roy_dev2`, `douglasdev`, etc experimental branches | This repo **doesn’t run tests on every commit. Keeping logs here would **bloat the repo**. | [https://github.com/logicmoo/metta-wam/](https://github.com/logicmoo/metta-wam/) |
 | **LogicMoo MeTTa Test Suite** | Stores **all test logs and regression results** | `master`, `development`, `test-results`, CI/CD branches | This repo **stores all test outputs**. If included in `metta-wam`, it would **bloat the repo** to **3GB+**. | [https://github.com/logicmoo/metta-testsuite/](https://github.com/logicmoo/metta-testsuite/) |
-| **LogicMoo MeTTa Test Development** | Staging for new test cases & nightly reports | `development`, `staging`, `test-results-temp` | \- **Tests run on every commit** here, and **nightly test reports** are generated for each development branch.- This keeps `LogicMoo MeTTa Compiler/Interpreter Repo` from growing **too large to check out efficiently**. | [https://github.com/logicmoo/metta-testsuite/tree/development/](https://github.com/logicmoo/metta-testsuite/tree/development/) |
 
 * * *
 
