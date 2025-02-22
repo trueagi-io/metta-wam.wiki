@@ -4,7 +4,7 @@
 |-------------------------------------------------------------------------------------------------|-----------------------------------------|---------------------------------|---------------------------------------------------------|------------------|--------------|-------------------------|------------------------|
 | [trueagi-io/metta-wam](https://github.com/trueagi-io/metta-wam/)                                | **TrueAGI MeTTaLog Development**        | Official MeTTaLog Source         | `master`, `constraints`                                 | ✅               |            |                       |                      |
 | [logicmoo/metta-wam](https://github.com/logicmoo/metta-wam/)                                    | **MeTTa Unstable Development**          | Active Development (compiler, LSP, interpreter, features) | `master`, `constraints`, `roy_dev`, `canary`, etc. | ✅               |            | ⚠️ (Optional)           |                      |
-| [logicmoo/metta-testsuite](https://github.com/logicmoo/metta-testsuite/)                        | **MeTTa Test Suite**                    | Stores **all test logs/results** | `master`, `development`, `test-results`, CI/CD branches` |                | ✅           |                       | ✅                     |
+| [logicmoo/metta-testsuite](https://github.com/logicmoo/metta-testsuite/)                        | **MeTTa Test Suite**                    | Stores **all test logs/results** | `master`, `development`, `test-results`, CI/CD branches` |                | ✅           |             ✅          | ✅                     |
 
 
 - **TrueAGI MeTTaLog Development**  
