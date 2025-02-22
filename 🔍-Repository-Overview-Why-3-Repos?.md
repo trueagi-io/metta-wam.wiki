@@ -1,4 +1,3 @@
-### 🔍 Repository Overview
 
 | **URL**                                                                                         | **Name**                                | **Primary Purpose**             | **Intended Branches**                                   | **Mettalog PRs** | **Test PRs** | **Runs Test on Commit** | **Runs Tests Nightly** |
 |-------------------------------------------------------------------------------------------------|-----------------------------------------|---------------------------------|---------------------------------------------------------|------------------|--------------|-------------------------|------------------------|
@@ -16,5 +15,3 @@
   - **Stores all test outputs and logs**, separate from the code.   
   - If merged into `metta-wam`, the previous, that repo would **bloat to 3GB+**.
   - still we need one with both in order to run the tests (it requires the code gets synced here)
-
----
