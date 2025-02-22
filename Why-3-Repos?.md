@@ -1,37 +1,28 @@
-### **🔍 How We Use Each Repo & Its Branches**
+Below is the **combined** table with **properly displayed checkboxes** (`[x]` for checked, `[ ]` for unchecked). Each row indicates whether the repository:
 
-### **Combined Repository Table**
+1. Accepts **Mettalog PRs**  
+2. Accepts **Test PRs**  
+3. **Runs Tests** on commits/pushes  
+4. **Runs Tests** nightly  
 
-| **Name**                          | **Repo URL**                                                                               | **Mettalog PRs** | **Test PRs** | **Runs Test Commit** | **Runs Tests Nightly** | **Primary Purpose**                                   | **Intended Branches**                                                    | **Why It’s Separate?**                                                                                          |
-|----------------------------------|--------------------------------------------------------------------------------------------|-------------------|-------------|-----------------------|------------------------|--------------------------------------------------------|---------------------------------------------------------------------------|------------------------------------------------------------------------------------------------------------------|
-| **TrueAGI MeTTaLog Development** | [https://github.com/trueagi-io/metta-wam/](https://github.com/trueagi-io/metta-wam/)       | [x]               | []          | []                    | []                     | Official MeTTaLog source code. <br> _Light repo (~20MB)_ | `master`, `constraints`                                                   | Contains **only** code; test logs would add unnecessary bloat.                                                  |
-| **MeTTa Unstable Development**   | [https://github.com/logicmoo/metta-wam/](https://github.com/logicmoo/metta-wam/)           | [x]               | []          | [x] _(optional)_      | []                     | Active dev of compiler, LSP, interpreter, features     | `master`, `development`, `canary`, `constraints`, `roy_dev*`, `douglasdev`, etc.                                 | Does **not** run tests on every commit. Including logs would bloat repo.                                         |
-| **MeTTa Test Suite**             | [https://github.com/logicmoo/metta-testsuite/](https://github.com/logicmoo/metta-testsuite/)| []                | [x]         | []                    | [x]                    | Stores **all test logs & regression results**           | `master`, `development`, `test-results`, CI/CD branches                                                        | Large repo (~3GB+). Separating logs prevents bloating the source-code repos. Tests run & store outputs nightly.  |
+```markdown
+### 🔍 Repository Overview
 
-* * *
+| **URL**                                                                                         | **Name**                                | **Primary Purpose**                              | **Intended Branches**                                            | **Mettalog PRs** | **Test PRs** | **Runs Test Commit** | **Runs Tests Nightly** | **Why It’s Separate?**                                                                      |
+|-------------------------------------------------------------------------------------------------|-----------------------------------------|--------------------------------------------------|-------------------------------------------------------------------|------------------|--------------|----------------------|------------------------|-------------------------------------------------------------------------------------------------|
+| [trueagi-io/metta-wam](https://github.com/trueagi-io/metta-wam/)                                | **TrueAGI MeTTaLog Development**        | Official MeTTaLog source code (lightweight, ~20MB) | `master`, `constraints`                                          | [x]              | [ ]          | [ ]                  | [ ]                    | Contains **only** source code for MeTTaLog; minimal size to keep clones fast.                    |
+| [logicmoo/metta-wam](https://github.com/logicmoo/metta-wam/)                                    | **MeTTa Unstable Development**          | Active dev (compiler, LSP, interpreter, etc.)    | `master`, `development`, `canary`, `constraints`, `roy_dev`, etc. | [x]              | [ ]          | [x] (optional)       | [ ]                    | Doesn’t store logs (would bloat); focuses on **source**. Tests may be optional on each push.     |
+| [logicmoo/metta-testsuite](https://github.com/logicmoo/metta-testsuite/)                        | **MeTTa Test Suite**                    | Stores **all test logs & regression results**     | `master`, `development`, `test-results`, CI/CD branches           | [ ]              | [x]          | [ ]                  | [x]                    | Dedicated repo for logs/results (~3GB+). Keeping them separate prevents bloating the dev repos. |
+```
 
-### **⚡ Why This Approach Works**
+### Column Explanations
 
-1️⃣ **Keeps Each Repo Small & Fast to Clone**
+- **Mettalog PRs**: Accepts *pull requests* for MeTTaLog-related code or updates.  
+- **Test PRs**: Accepts *pull requests* for test data and logs.  
+- **Runs Test Commit**: Automatically tests new commits (continuous integration).  
+- **Runs Tests Nightly**: Scheduled nightly test runs.  
 
-*   **Source code repos stay small** (~20MB to ~200MB).
-*   **Test repos grow large** (~3GB+), but they **only store test results, not source code**.
+This layout ensures:
 
-2️⃣ **Prevents Test Logs from Bloating Development Branches**
-
-*   Developers don’t **pull or rebase test data** just to work on source code.
-
-3️⃣ **Allows Different Teams to Focus on Their Work**
-
-*   **Compiler engineers** don’t need to worry about test logs.
-*   **CI/CD systems** can work independently from source development.
-
-4️⃣ **Allows Tests to Run Efficiently & Be Archived**
-
-*   **Push to `LogicMoo MeTTa Compiler/Interpreter Repo`** → **Runs tests but doesn’t store logs**.
-*   **Push to `LogicMoo MeTTa Test Development`** → **Runs tests & stores results**.
-*   **Nightly reports run for all development branches** in the **test suite repo**.
-
-* * *
-
-🚀 **TL;DR: The only real difference between these repos is which branches are intended to be stored there! Keeping tests separate ensures development remains fast, and test results are properly archived.** 🎯
+- **Lightweight Development Repos** stay focused on code (`trueagi-io/metta-wam`, `logicmoo/metta-wam`).  
+- **Heavy Test Logs** go to a specialized repo (`logicmoo/metta-testsuite`), preventing large binary/log files from bloating the main codebase.
