@@ -1,18 +1,18 @@
-The `m` function in MeTTa is the **core logic execution engine** responsible for **goal evaluation, rule expansion, backward chaining, backtracking, and unification**. It operates in a **context (`&self`)**, which can be **overridden (`ctx &them ...`)** inside or outside of `m`.  
+The `m` function in MeTTa is the **core logic execution engine**, handling **goal evaluation, rule expansion, backward chaining, backtracking, and unification**. It operates in a **default context (`&self`)**, which can be **overridden (`ctx &them ...`)** inside or outside of `m`.  
 
-**Key Features of `m`:**  
+### **Key Features of `m`**  
 - ✅ **Expands functions and rules before execution**.  
 - ✅ **Backtracks and retries on failure**.  
 - ✅ **Unifies facts and rules like Prolog**.  
 - ✅ **Executes in a specific logical context (`ctx &self` or `ctx &them`)**.  
-- ✅ **Supports logical operators (`or`, `not`, `naf`, `call`, `eval`, `ignore`, `limit`)**.  
+- ✅ **Supports logical operators (`or`, `not`, `naf`, `call`, `eval`, `ignore`, `limit`, `count-of`, `unique`, `at-least`)**.  
 - ✅ **Implicit `and` behavior**—all statements inside `m` must succeed.  
 - ✅ **Ensures all variable bindings are returned if `True` is placed at the end**.  
 
 ---
 
 ## **How `m` Works**
-When `m` is executed, it:  
+When `m` is executed, it follows these steps:  
 1️⃣ **Expands function calls** into their definitions.  
 2️⃣ **Expands rule heads** into their bodies.  
 3️⃣ **Performs fact queries** against the knowledge base.  
@@ -79,16 +79,71 @@ While `and` is **implicit**, `m` supports explicit **logical operators**:
 - **`eval`** – Forces function call evaluation.  
 - **`ignore`** – Allows failure without stopping execution.  
 - **`limit`** – Cuts execution after a set number of answers.  
+- **`count-of`** – Returns the **number of matching solutions**.  
+- **`unique`** – Ensures **unique results** by filtering duplicates.  
+- **`at-least`** – Ensures **at least `n` answers** are found.  
 
-### **Example: Using `or` and `naf`**
+---
+
+## **Advanced Query Controls**
+### **1️⃣ Limiting Execution (`limit`)**
+Use `limit` to **restrict the number of results**.
+
+#### **Example: Limit to 2 Results**
 ```metta
 (m
-    (or
-        (rdf! $Gene ex:gene_name "BRCA2")  ;; If fails, try the next
-        (rdf! $Gene ex:gene_name "TP53"))
+    (limit 2
+        (rdf! "BRCA2" ex:transcribed_to $Transcript)
+        (rdf! $Transcript ex:translates_to $Protein)
+    )
 )
 ```
-- If `"BRCA2"` is **not found**, `m` tries `"TP53"`.  
+✅ **Stops after 2 results, even if more exist.**
+
+---
+
+### **2️⃣ Counting Results (`count-of`)**
+Use `count-of` to **return the number of solutions**.
+
+#### **Example: Count All Transcripts**
+```metta
+(m
+    (count-of
+        (rdf! "BRCA2" ex:transcribed_to $Transcript)
+    )
+)
+```
+✅ **Returns:** `3` (if three transcripts exist).
+
+---
+
+### **3️⃣ Ensuring Unique Results (`unique`)**
+Use `unique` to **eliminate duplicate solutions**.
+
+#### **Example: Ensure Unique Pathways**
+```metta
+(m
+    (unique
+        (rdf! "BRCA2" ex:genes_pathways $Pathway)
+    )
+)
+```
+✅ **Ensures each pathway is listed only once**.
+
+---
+
+### **4️⃣ Ensuring a Minimum Number of Results (`at-least`)**
+Use `at-least` to **force `m` to find a minimum number of answers**.
+
+#### **Example: Require at Least 2 Solutions**
+```metta
+(m
+    (at-least 2
+        (rdf! "BRCA2" ex:transcribed_to $Transcript)
+    )
+)
+```
+✅ **Fails if fewer than 2 transcripts are found**.
 
 ---
 
@@ -99,49 +154,6 @@ By default, `m` runs in **context `&self`**, but can execute in **any context**:
 ```
 - This allows execution in a **different logical space (`&them`)**.  
 - `ctx` can be **inside or outside** of `m`.
-
----
-
-## **Backtracking & Retry**
-If a query **fails**, `m` automatically backtracks and tries an alternative.
-
-#### **Example: Backtracking**
-```metta
-(m
-    (rdf! "BRCA2" ex:transcribed_to $Transcript)  ;; Tries one transcript
-    (rdf! $Transcript ex:translates_to $Protein)  ;; If fails, retry another transcript.
-)
-```
-✅ **If the first transcript fails, `m` tries another.**
-
----
-
-## **Limiting Execution (`limit`)**
-Use `limit` to **cut off execution** after a set number of answers.
-
-#### **Example: Limit to 2 Results**
-```metta
-(m
-    (rdf! "BRCA2" ex:transcribed_to $Transcript)
-    (rdf! $Transcript ex:translates_to $Protein)
-    (limit 2)
-)
-```
-✅ **Stops after 2 results, even if more exist.**
-
----
-
-## **Ignoring Failures (`ignore`)**
-If you **expect failure** but don’t want `m` to stop execution, use `ignore`.
-
-#### **Example: Allow Failure**
-```metta
-(m
-    (ignore (rdf! "BRCA2" ex:nonexistent_property $Value))  ;; This may fail, but `m` continues.
-    (rdf! "BRCA2" ex:transcribed_to $Transcript)
-)
-```
-✅ **If `ex:nonexistent_property` fails, `m` continues execution** instead of stopping.
 
 ---
 
@@ -174,7 +186,7 @@ The `m` function is the **core logic execution engine in MeTTa**, enabling:
 - **Backward chaining for inference**.  
 - **Backtracking & retrying when queries fail**.  
 - **Execution in different contexts (`ctx`).**  
-- **Logical operators (`or`, `not`, `naf`, `call`, `eval`, `ignore`, `limit`).**  
+- **Logical operators (`or`, `not`, `naf`, `call`, `eval`, `ignore`, `limit`, `count-of`, `unique`, `at-least`).**  
 - **Returning variable bindings when `True` is specified at the end.**  
 
 Would you like:
