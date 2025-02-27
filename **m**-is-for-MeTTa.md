@@ -1,6 +1,3 @@
-# **`m` in MeTTa: The Core Execution Engine**  
-
-## **Overview**  
 The `m` function in MeTTa is the **core execution engine** responsible for **goal evaluation, rule expansion, backward chaining, backtracking, and unification**. It operates in a **context (`&self`)**, which can be **overridden (`ctx &them ...`)** inside or outside of `m`.  
 
 **Key Features of `m`:**  
