@@ -31,7 +31,7 @@
 | `parallel-i`   | Yes       | No           | Fully sandboxed parallel execution                                 |
 | `isolated`     | Maybe     | No           | Chooses between `sequential-i` or `parallel-i` based on analysis   |
 | `shared`       | Maybe     | Yes          | Chooses between `sequential-s` or `parallel-s` based on dependency |
-| `do`       | Maybe     | Maybe          | Chooses between `sequential-i/s` or `parallel-i/s` based on dependency |
+| `progn`       | Maybe     | Maybe          | Chooses between `sequential-i/s` or `parallel-i/s` based on dependency |
 
 ### Construct Selection
 
@@ -68,39 +68,175 @@ Or:
 
 ## Execution Examples
 
+Great — I’ll now rewrite the full **Execution Examples** section with that level of detail for each case. These explanations will describe:
+
+* **Evaluation strategy** (`sequential`, `parallel`, etc.)
+* **Variable sharing and flow**
+* **Implications for correctness and performance**
+* **Typical use cases**
+
+---
+
+## Execution Examples (Fully Explained)
+
+---
+
+### 1. Sequential: isolated then shared
+
 ```metta
 (sequential
   (isolated (Task1 $x) (Task2 $y) (Task3 $x $y))
-  (shared (Task4 $x) (Task5 $y) (Task6 $x $y)))
+  (shared   (Task4 $x) (Task5 $y) (Task6 $x $y)))
+```
 
+**Behavior:**
+
+* `sequential` enforces strict top-to-bottom execution.
+* The first group is `isolated`, so all three `Task1`, `Task2`, and `Task3` run in a sandbox — they **do not see global bindings**.
+* However, they share values between each other:
+
+  * `Task1` binds `$x`
+  * `Task2` binds `$y`
+  * `Task3` uses both
+* The second group is `shared`, meaning `$x` and `$y` must be available globally or from outside the block.
+
+**Use case:** Complex state mutation followed by interpretation or reporting using shared values.
+
+---
+
+### 2. Parallel version of the same tasks
+
+```metta
 (parallel
   (isolated (Task1 $x) (Task2 $y) (Task3 $x $y))
-  (shared (Task4 $x) (Task5 $y) (Task6 $x $y)))
+  (shared   (Task4 $x) (Task5 $y) (Task6 $x $y)))
+```
 
+**Behavior:**
+
+* All top-level sub-blocks (`isolated`, `shared`) run in parallel.
+* Within the `isolated` group, tasks execute sequentially as before, but isolated.
+* The `shared` block runs in parallel among its tasks.
+
+**Effect:**
+
+* Increases throughput if tasks are independent.
+* Requires care: `Task4`–`Task6` may begin while `$x`/`$y` are still being resolved elsewhere unless managed carefully.
+
+**Use case:** Data preparation (in `isolated`) concurrent with visualization or export (in `shared`).
+
+---
+
+### 3. Progn: strictly sequential mix of isolated/shared
+
+```metta
 (progn
   (isolated (Task1 $x) (Task2 $y) (Task3 $x $y))
-  (shared (Task4 $x) (Task5 $y) (Task6 $x $y)))
+  (shared   (Task4 $x) (Task5 $y) (Task6 $x $y)))
+```
 
+**Behavior:**
+
+* `progn` is like `sequential`, but softer semantically — often used to enforce readable ordering.
+* All expressions are guaranteed to run in order.
+* Unlike `parallel`, nothing runs concurrently.
+
+**Use case:** When both isolation and data reuse are needed, and correctness matters more than speed (e.g., in audit logging or interactive sessions).
+
+---
+
+### 4. Shared group combining internal parallel and sequential
+
+```metta
 (shared
-  (parallel (Task1 $x) (Task2 $y) (Task3 $x $y))
+  (parallel   (Task1 $x) (Task2 $y) (Task3 $x $y))
   (sequential (Task4 $x) (Task5 $y) (Task6 $x $y)))
+```
 
+**Behavior:**
+
+* Outer `shared` means all sub-blocks can reuse and unify variables.
+* Inside, the `parallel` group runs all three tasks at once.
+
+  * `$x`, `$y` may be bound independently, assuming safe parallel access.
+* The `sequential` block executes in order and can rely on previous bindings.
+
+**Use case:** Running independent inferences in parallel, then serially applying them in a post-processing pipeline.
+
+---
+
+### 5. Isolated group with internal parallel + sequential logic
+
+```metta
 (isolated
-  (parallel (Task1 $x) (Task2 $y) (Task3 $x $y))
+  (parallel   (Task1 $x) (Task2 $y) (Task3 $x $y))
   (sequential (Task4 $x) (Task5 $y) (Task6 $x $y)))
+```
 
+**Behavior:**
+
+* All sub-blocks execute inside a sandbox.
+* `parallel` group runs first, computing `$x` and `$y` in isolation.
+* Then `sequential` block consumes those isolated bindings in strict order.
+
+**Effect:**
+
+* No risk of corrupting global state.
+* Result is a contained environment where `Task1`–`Task6` are run and discarded unless committed explicitly.
+
+**Use case:** Transactional logic evaluation, such as test runs or inference previews.
+
+---
+
+### 6. Flattened `isolated` group with mixed inner forms
+
+```metta
 (isolated
   (parallel (Task1 $x) (Task2 $y) (Task3 $x $y))
   (Task4 $x)
   (Task5 $y)
   (Task6 $x $y))
+```
 
+**Behavior:**
+
+* Everything is inside a single `isolated` block.
+* `Task1`–`Task3` are computed concurrently.
+* `Task4`–`Task6` execute sequentially afterward (implicitly ordered).
+
+**Binding Flow:**
+
+* `$x` and `$y` from `Task1` and `Task2` are **available** inside `Task4`–`Task6`, but all results are discarded after the `isolated` block finishes.
+
+**Use case:** Large speculative computation inside a non-committing scope.
+
+---
+
+### 7. Shared group containing a `parallel-i` and postprocessing
+
+```metta
 (shared
   (parallel-i (Task1 $x) (Task2 $y) (Task3 $x $y))
   (Task4 $x)
   (Task5 $y)
   (Task6 $x $y))
 ```
+
+**Behavior:**
+
+* Outer `shared` allows global binding visibility.
+* The `parallel-i` group runs 3 fully isolated tasks concurrently:
+
+  1. `Task1` binds `$x`
+  2. `Task2` binds `$y`
+  3. `Task3` may use both, but in its own sandbox
+* After those tasks complete, the results (if successful) are unified into shared space.
+
+**Postprocessing:**
+
+* `Task4`, `Task5`, and `Task6` run afterward with shared access to `$x` and `$y`.
+
+**Use case:** Isolated inference generation followed by shared knowledge integration.
 
 ---
 
@@ -239,20 +375,24 @@ If any subgoal fails, **no changes are made**. This transactional pattern is use
 ### 🧪 Example (Combined Use)
 
 ```metta
-(snapshot
+!(snapshot
   (= (score-preview $name)
-     (do
-       (add-atom (score $name 42))
-       (lookup (score $name $s)))))
+    (sequential
+       (add-atom &scores (score $name 42))
+       (match &scores (score $name $s) $s))))
 
-(transaction
-  (remove-atom (status Bob waiting))
-  (add-atom (status Bob active)))
+!(transaction
+  (sequential 
+    (remove-atom &self (status Bob waiting))
+    (add-atom &self (status Bob active))))
 ```
 
 This pattern ensures **correct reasoning and mutation separation**, making MeTTa safe for concurrent and logic-dependent workflows.
 
 ---
+
+
+
 
 ### 🚦 Core Threading
 
