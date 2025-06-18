@@ -23,6 +23,7 @@
 
 | Construct      | Parallel? | Shared Vars? | Notes                                                              |
 | -------------- | --------- | ------------ | ------------------------------------------------------------------ |
+| `progn`        | Maybe     | Maybe        | Chooses between `sequential-i/s` or `parallel-i/s` based on dependency |
 | `sequential`   | No        | Maybe        | Ordered execution, runtime analyzed                                |
 | `parallel`     | Yes       | Maybe        | Parallel tasks, shared if safe                                     |
 | `sequential-s` | No        | Yes          | Sequential with shared variables                                   |
@@ -31,7 +32,7 @@
 | `parallel-i`   | Yes       | No           | Fully sandboxed parallel execution                                 |
 | `isolated`     | Maybe     | No           | Chooses between `sequential-i` or `parallel-i` based on analysis   |
 | `shared`       | Maybe     | Yes          | Chooses between `sequential-s` or `parallel-s` based on dependency |
-| `progn`       | Maybe     | Maybe          | Chooses between `sequential-i/s` or `parallel-i/s` based on dependency |
+
 
 ### Construct Selection
 
@@ -42,27 +43,9 @@
 
 ---
 
-## Expression Rewriting
 
-```metta
-(likes Joe (friendsOf Mary))
-````
 
-Becomes:
 
-```metta
-(shared
-  (likes Joe $mf)
-  (equals $mf (friendsOf Mary)))
-```
-
-Or:
-
-```metta
-(parallel-s
-  (likes Joe $mf)
-  (friends Mary $mf))
-```
 
 ---
 
