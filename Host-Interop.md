@@ -8,19 +8,11 @@ This page documents the host interop primitives in **MeTTaLog**, which allow MeT
 
 | Primitive                  | Behavior            | Return Value              | Example                              |
 | -------------------------- | ------------------- | ------------------------- | ------------------------------------ |
-| [`call-p!`](#call-p)       | Deterministic check | `True` or `False`         | `(call-p! member 2 [1 2 3])`         |
-| [`call-fn!`](#call-fn)     | Functional result   | Final argument or `Empty` | `(call-fn! append [1 2] [3 4])`      |
-| [`call-unit!`](#call-unit) | Side-effect         | `()` or `Empty`           | `(call-unit! (debug_log "init"))`    |
-| [`call-for!`](#call-for)   | Generator (nondet.) | Binds `$var` on each call | `(call-for! $x (member $x [a b c]))` |
-
+| [`call-p!`](#call-p)       | Call Predicate      | `True` or `False`         | `(call-p! member 2 [1 2 3])`         |
+| [`call-fn!`](#call-fn)     | Call Function   | Final argument or `Empty` | `(call-fn! append [1 2] [3 4])`      |
+| [`call-for!`](#call-for)   | Call for Value | Binds `$var` on each call | `(call-for! $x (member $x [a b c]))` |
+| [`call-unit!`](#call-unit) | Call Side Effect        | `()` or `Empty`           | `(call-unit! (debug_log "init"))`    |
 ---
-
-## Table of Contents
-
-- [call-p!](#call-p)
-- [call-fn!](#call-fn)
-- [call-unit!](#call-unit)
-- [call-for!](#call-for)
 
 ---
 
