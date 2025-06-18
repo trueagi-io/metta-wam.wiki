@@ -29,7 +29,7 @@ This page documents the host interop primitives in **MeTTaLog**, which allow MeT
 **Usage:**
 
 ```
-(call-p! predicate arg1 arg2 ...)
+!(call-p! predicate arg1 arg2 ...)
 ```
 
 **Description:** Calls a **host predicate** with the given arguments.
@@ -42,8 +42,8 @@ This page documents the host interop primitives in **MeTTaLog**, which allow MeT
 **Example:**
 
 ```
-(call-p! member 2 [1 2 3]) ; => True
-(call-p! member 5 [1 2 3]) ; => False
+!(call-p! member 2 [1 2 3]) ; => True
+!(call-p! member 5 [1 2 3]) ; => False
 ```
 
 ---
@@ -53,7 +53,7 @@ This page documents the host interop primitives in **MeTTaLog**, which allow MeT
 **Usage:**
 
 ```
-(call-fn! predicate arg1 arg2 ... result)
+!(call-fn! predicate arg1 arg2 ... result)
 ```
 
 **Description:** Calls a **host predicate**, returning the value of the **final argument**.
@@ -66,22 +66,9 @@ This page documents the host interop primitives in **MeTTaLog**, which allow MeT
 **Examples:**
 
 ```
-(call-fn! append [1 2] [3 4])         ; => (1 2 3 4)
-(call-fn! append [1 2] bad_input)     ; => Empty
+!(call-fn! append [1 2] [3 4])         ; => (1 2 3 4)
+!(call-fn! append [1 2] bad_input)     ; => Empty
 ```
-
-**Cuts are Allowed:** You may define host predicates using Prolog's `!` (cut), since `call-fn!` expects at most **one solution**.
-
-**Example with cut:**
-
-```
-mc(max_of_two, A, B, Max) :- (A > B -> Max = A ; Max = B), !.
-```
-
-```
-(call-fn! max_of_two 5 9) ; => 9
-```
-
 ---
 
 ## call-unit!
@@ -89,7 +76,7 @@ mc(max_of_two, A, B, Max) :- (A > B -> Max = A ; Max = B), !.
 **Usage:**
 
 ```
-(call-unit! (predicate arg1 arg2 ...))
+!(call-unit! (predicate arg1 arg2 ...))
 ```
 
 **Description:** Calls a **host predicate** that performs a side effect and ignores the result.
@@ -102,9 +89,9 @@ mc(max_of_two, A, B, Max) :- (A > B -> Max = A ; Max = B), !.
 **Examples:**
 
 ```
-(call-unit! (member e [a b c])) ; => ()
-(call-unit! fail)               ; => Empty
-(call-unit! true)               ; => ()
+!(call-unit! (member e [a b c])) ; => ()
+!(call-unit! fail)               ; => Empty
+!(call-unit! true)               ; => ()
 ```
 
 **Cuts are Allowed:** Host predicates used with `call-unit!` can include cuts, since only one solution is expected.
@@ -112,12 +99,9 @@ mc(max_of_two, A, B, Max) :- (A > B -> Max = A ; Max = B), !.
 **Example with cut:**
 
 ```
-mc(debug_log, Message) :- format("LOG: ~w~n", [Message]), !.
+!(call-unit! (member $x [a b c]) (cut!) (write $x)) ; => ()
 ```
-
-```
-(call-unit! (debug_log "starting...")) ; => ()
-```
+will only write `a`
 
 ---
 
@@ -126,7 +110,8 @@ mc(debug_log, Message) :- format("LOG: ~w~n", [Message]), !.
 **Usage:**
 
 ```
-(call-for! $x (member $x [a b c]))
+!(call-for! $x (member $x [a b c])) ; => a, b, c
+!(call-for! $x (member $x [a b c]) (cut!)) ; => a
 ```
 
 **Description:** Calls a **nondeterministic host predicate**, returning all answers by binding the **first argument** to `$x`.
@@ -148,4 +133,42 @@ mc(debug_log, Message) :- format("LOG: ~w~n", [Message]), !.
 - `call-for!` should avoid cuts if all answers are needed.
 - Use `$_` to ignore output variables if needed.
 - All forms are safe: failure returns `False`, `Empty`, or nothing.
+
+## Advanced Example: Cuts
+
+This section demonstrates how `cut!` and `cut-fn!` influence **clause-level vs. function-level** backtracking.
+
+```metta
+; up-to-four has two clauses, each providing multiple answers
+(= (up-to-four)
+   (call-for! $x (member $x [1 2 3])))
+
+(= (up-to-four)
+   (call-for! $x (member $x [4 5 6]) (cut!)))
+
+!(up-to-four) ; => 1, 2, 3, 4
+```
+
+* The first clause yields `1, 2, 3`.
+* The second clause starts with `4`, but `(cut!)` prevents `5, 6`.
+
+---
+
+```metta
+; up-to-three uses cut-fn! in a single clause to limit the entire function
+(= (up-to-three)
+   (call-for! $x
+     (cut-fn!)
+     (member $x [1 2 3])))
+
+(= (up-to-three)
+   (call-for! $x (member $x [4 5 6]) (cut!)))
+
+!(up-to-three) ; => 1, 2, 3
+```
+
+* `cut-fn!` stops any **subsequent clauses** from being considered, even though another one exists.
+* So only `[1 2 3]` is used, and `[4 5 6]` is skipped entirely.
+
+---
 
