@@ -166,7 +166,7 @@ By default, `m` runs in **context `&self`**, but can execute in **any context**:
 ```
 ### **2️⃣ Running a Local RDF Query**
 ```metta
-!(m (test-query brca2 prolog-rdf $query) (call-prolog $query))
+!(m (test-query brca2 prolog-rdf $query) (call-p $query))
 ```
 ### **3️⃣ Executing a SPARQL Query**
 ```metta
@@ -188,10 +188,3 @@ The `m` function is the **core logic execution engine in MeTTa**, enabling:
 - **Execution in different contexts (`ctx`).**  
 - **Logical operators (`or`, `not`, `naf`, `call`, `eval`, `ignore`, `limit`, `count-of`, `unique`, `at-least`).**  
 - **Returning variable bindings when `True` is specified at the end.**  
-
-Would you like:
-1️⃣ **Additional examples on rule tracing?**  
-2️⃣ **Debugging tools for complex logical execution?**  
-3️⃣ **Integration with large-scale RDF datasets?**  
-
-🚀 **Let’s refine MeTTa’s logical execution engine even further!** 🚀
