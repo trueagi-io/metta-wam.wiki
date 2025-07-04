@@ -4,6 +4,9 @@ This guide walks through a **three-step translation pipeline** to convert typica
 
 Our example comes from the **ARC (Abstraction and Reasoning Corpus)**, where solving visual puzzles involves manipulating objects, colors, and spatial transformations.
 
+![alt text](arc_ae3edfdc.png)
+
+
 Along the way, we demonstrate **higher-order programming**, where functions are passed and composed dynamically — a core strength preserved in the final MeTTa form.
 
 ---
@@ -150,5 +153,3 @@ This MeTTa program works with the [`arc-dsl.metta`](arc-dsl.metta.md) library, w
 * Spatial and logical operators
 
 It composes with other ARC solvers to handle complex visual logic declaratively.
-
-![alt text](arc_ae3edfdc.png)
