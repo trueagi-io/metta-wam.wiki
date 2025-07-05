@@ -82,7 +82,7 @@ Now we translate the program into **MeTTa**, a Datalog-inspired symbolic languag
 
 ```metta
 (= (solve_ae3edfdc $I $output)
-   (match-and
+   (match-and &self
      (objects $I T F T $objs)
 
      (replace $I THREE ZERO $replaced_3)
